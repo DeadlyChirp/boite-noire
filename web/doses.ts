@@ -84,7 +84,7 @@ export class Doses {
     const cap = h * 0.2;
     if (ending === 'destroy_lot') {
       g.strokeStyle = '#17120e';
-      g.lineWidth = Math.max(1.4, w * 0.26);
+      g.lineWidth = Math.max(1.6, w * 0.32);
       g.beginPath();
       g.moveTo(left, top + h * 0.12);
       g.lineTo(left + w, top + h * 0.88);

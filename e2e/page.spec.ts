@@ -68,6 +68,14 @@ test('replay runs in the browser without the model, forging a digit is caught', 
   await expect(page.locator('#verdict')).toContainText("l’événement 5");
 });
 
+test('touching a step of the tape shows what it says without scrolling', async ({ page }) => {
+  const step = page.locator('.event.k-clock');
+  await step.scrollIntoViewIfNeeded();
+  await step.click();
+  await expect(page.locator('.detail h3')).toContainText('Horloge');
+  await expect(page.locator('.detail pre')).toBeInViewport({ ratio: 1 });
+});
+
 test('a cell of the map loads its run on the tape', async ({ page }) => {
   await page.locator('#map-section').scrollIntoViewIfNeeded();
   await page.locator('.grid .cell[aria-label^="Mur 9,0 °C, carton 5,0"]').click();

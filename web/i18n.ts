@@ -50,7 +50,7 @@ const fr = {
   sliderText: (v: string, end: string) => `${v} °C, ${end}`,
 
   tapeTitle: 'Tout est sur la bande.',
-  tapeLead: "Ce que l'agent a demandé au modèle, ce que les outils ont répondu, dans l'ordre. Chaque ligne porte l'empreinte de la précédente : on ne peut rien retoucher sans que ça se voie. Touchez un point pour lire ce qui s'est vraiment dit.",
+  tapeLead: "Ce que l'agent a demandé au modèle, ce que les outils ont répondu, dans l'ordre. Chaque ligne porte l'empreinte de la précédente : on ne peut rien retoucher sans que ça se voie. Touchez une étape pour lire ce qui s'est vraiment dit.",
   lanes: ["L'agent", 'Le modèle', 'Les outils'],
   which: {
     dial: (v: string) => `Sur la bande : sonde du mur à ${v} °C.`,
@@ -168,7 +168,7 @@ const en: typeof fr = {
   sliderText: (v, end) => `${v} °C, ${end}`,
 
   tapeTitle: 'Everything is on the tape.',
-  tapeLead: 'What the agent asked the model, what the tools answered, in order. Each line carries the fingerprint of the one before, so nothing can be edited without it showing. Touch a point to read what was really said.',
+  tapeLead: 'What the agent asked the model, what the tools answered, in order. Each line carries the fingerprint of the one before, so nothing can be edited without it showing. Touch a step to read what was really said.',
   lanes: ['The agent', 'The model', 'The tools'],
   which: {
     dial: (v) => `On the tape: wall probe at ${v} °C.`,

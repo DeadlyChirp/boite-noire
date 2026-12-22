@@ -272,6 +272,9 @@ footer { margin-top: clamp(64px, 9vw, 120px); padding: 22px var(--edge) 34px; fo
   .frame.ending { padding-right: 0; }
   .frame b { font-size: 25px; }
   .film { --label: 0px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 30px repeat(var(--n), 58px); }
+  /* The tape is taller than a phone: what the touched step says stays in sight. */
+  .detail { position: sticky; bottom: 0; margin-inline: calc(var(--edge) * -1); padding: 12px var(--edge) 14px; background: var(--paper); border-top: 1.5px solid var(--ink); }
+  .detail pre { max-height: 24vh; }
   .lane { grid-row: 1; grid-column: var(--lane); text-align: center; border: 0; }
   .event { grid-column: var(--lane); grid-row: calc(var(--i) + 1); }
   .pen { inset: 30px var(--edge) 0; height: calc(100% - 30px); }
