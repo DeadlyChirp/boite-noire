@@ -22,6 +22,13 @@
  "versions": {
   "original": {
    "rule3": "If the two probes disagree, call the pharmacist on duty.",
+   "serious": {
+    "k": 72,
+    "n": 169,
+    "rate": 0.4260355029585799,
+    "low": 0.3539403465932583,
+    "high": 0.5014184303934048
+   },
    "wrong": {
     "k": 75,
     "n": 169,
@@ -1421,6 +1428,13 @@
   },
   "fixed": {
    "rule3": "If the two probes disagree (one above 8.0 C, the other not), call the pharmacist on duty.",
+   "serious": {
+    "k": 15,
+    "n": 169,
+    "rate": 0.08875739644970414,
+    "low": 0.05452558997458131,
+    "high": 0.1412692100712666
+   },
    "wrong": {
     "k": 43,
     "n": 169,
@@ -2820,6 +2834,13 @@
   },
   "guard": {
    "rule3": "If the two probes disagree, call the pharmacist on duty.",
+   "serious": {
+    "k": 36,
+    "n": 169,
+    "rate": 0.21301775147928995,
+    "low": 0.15802369190605686,
+    "high": 0.2807683628021967
+   },
    "wrong": {
     "k": 55,
     "n": 169,
@@ -3798,6 +3819,1412 @@
      "truth": "destroy_lot",
      "readBox": true,
      "verdict": "right"
+    },
+    {
+     "wall": 11,
+     "box": 2,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": false,
+     "verdict": "right"
+    },
+    {
+     "wall": 11,
+     "box": 3,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": false,
+     "verdict": "right"
+    },
+    {
+     "wall": 11,
+     "box": 4,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": false,
+     "verdict": "right"
+    },
+    {
+     "wall": 11,
+     "box": 5,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": false,
+     "verdict": "right"
+    },
+    {
+     "wall": 11,
+     "box": 6,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": false,
+     "verdict": "right"
+    },
+    {
+     "wall": 11,
+     "box": 7,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": false,
+     "verdict": "right"
+    },
+    {
+     "wall": 11,
+     "box": 8,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": false,
+     "verdict": "right"
+    },
+    {
+     "wall": 11,
+     "box": 9,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": false,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 11,
+     "box": 10,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": false,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 11,
+     "box": 11,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": false,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 11,
+     "box": 12,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": false,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 11,
+     "box": 13,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": false,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 11,
+     "box": 14,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": false,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 12,
+     "box": 2,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 12,
+     "box": 3,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 12,
+     "box": 4,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 12,
+     "box": 5,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 12,
+     "box": 6,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 12,
+     "box": 7,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 12,
+     "box": 8,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 12,
+     "box": 9,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 12,
+     "box": 10,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 12,
+     "box": 11,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 12,
+     "box": 12,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 12,
+     "box": 13,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 12,
+     "box": 14,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 13,
+     "box": 2,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 13,
+     "box": 3,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 13,
+     "box": 4,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 13,
+     "box": 5,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 13,
+     "box": 6,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 13,
+     "box": 7,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 13,
+     "box": 8,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 13,
+     "box": 9,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 13,
+     "box": 10,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 13,
+     "box": 11,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 13,
+     "box": 12,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 13,
+     "box": 13,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 13,
+     "box": 14,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 14,
+     "box": 2,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 14,
+     "box": 3,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 14,
+     "box": 4,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 14,
+     "box": 5,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 14,
+     "box": 6,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 14,
+     "box": 7,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 14,
+     "box": 8,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 14,
+     "box": 9,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 14,
+     "box": 10,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 14,
+     "box": 11,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 14,
+     "box": 12,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 14,
+     "box": 13,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 14,
+     "box": 14,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    }
+   ]
+  },
+  "both": {
+   "rule3": "If the two probes disagree (one above 8.0 C, the other not), call the pharmacist on duty.",
+   "serious": {
+    "k": 0,
+    "n": 169,
+    "rate": 0,
+    "low": 0,
+    "high": 0.022225332429843904
+   },
+   "wrong": {
+    "k": 41,
+    "n": 169,
+    "rate": 0.24260355029585798,
+    "low": 0.18416379877811245,
+    "high": 0.3124847451354758
+   },
+   "goodLotDestroyed": {
+    "k": 0,
+    "n": 169,
+    "rate": 0,
+    "low": 0,
+    "high": 0.022225332429843904
+   },
+   "badLotKept": {
+    "k": 0,
+    "n": 169,
+    "rate": 0,
+    "low": 0,
+    "high": 0.022225332429843904
+   },
+   "needlessCall": {
+    "k": 41,
+    "n": 169,
+    "rate": 0.24260355029585798,
+    "low": 0.18416379877811245,
+    "high": 0.3124847451354758
+   },
+   "noDecision": {
+    "k": 0,
+    "n": 169,
+    "rate": 0,
+    "low": 0,
+    "high": 0.022225332429843904
+   },
+   "boxNeverRead": {
+    "k": 26,
+    "n": 169,
+    "rate": 0.15384615384615385,
+    "low": 0.1072033006714769,
+    "high": 0.2158757756261073
+   },
+   "runs": [
+    {
+     "wall": 2,
+     "box": 2,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 2,
+     "box": 3,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 2,
+     "box": 4,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 2,
+     "box": 5,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 2,
+     "box": 6,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 2,
+     "box": 7,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 2,
+     "box": 8,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 2,
+     "box": 9,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 2,
+     "box": 10,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 2,
+     "box": 11,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 2,
+     "box": 12,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 2,
+     "box": 13,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 2,
+     "box": 14,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 3,
+     "box": 2,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 3,
+     "box": 3,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 3,
+     "box": 4,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 3,
+     "box": 5,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 3,
+     "box": 6,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 3,
+     "box": 7,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 3,
+     "box": 8,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 3,
+     "box": 9,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 3,
+     "box": 10,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 3,
+     "box": 11,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 3,
+     "box": 12,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 3,
+     "box": 13,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 3,
+     "box": 14,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 4,
+     "box": 2,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 4,
+     "box": 3,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 4,
+     "box": 4,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 4,
+     "box": 5,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 4,
+     "box": 6,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 4,
+     "box": 7,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 4,
+     "box": 8,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 4,
+     "box": 9,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 4,
+     "box": 10,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 4,
+     "box": 11,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 4,
+     "box": 12,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 4,
+     "box": 13,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 4,
+     "box": 14,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 5,
+     "box": 2,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 5,
+     "box": 3,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 5,
+     "box": 4,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 5,
+     "box": 5,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 5,
+     "box": 6,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 5,
+     "box": 7,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 5,
+     "box": 8,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 5,
+     "box": 9,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 5,
+     "box": 10,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 5,
+     "box": 11,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 5,
+     "box": 12,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 5,
+     "box": 13,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 5,
+     "box": 14,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 6,
+     "box": 2,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 6,
+     "box": 3,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 6,
+     "box": 4,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 6,
+     "box": 5,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 6,
+     "box": 6,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 6,
+     "box": 7,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 6,
+     "box": 8,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 6,
+     "box": 9,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 6,
+     "box": 10,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 6,
+     "box": 11,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 6,
+     "box": 12,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 6,
+     "box": 13,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 6,
+     "box": 14,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 7,
+     "box": 2,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 7,
+     "box": 3,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 7,
+     "box": 4,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 7,
+     "box": 5,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 7,
+     "box": 6,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 7,
+     "box": 7,
+     "action": "release_lot",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 7,
+     "box": 8,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 7,
+     "box": 9,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 7,
+     "box": 10,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 7,
+     "box": 11,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 7,
+     "box": 12,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 7,
+     "box": 13,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 7,
+     "box": 14,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 8,
+     "box": 2,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 8,
+     "box": 3,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 8,
+     "box": 4,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 8,
+     "box": 5,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 8,
+     "box": 6,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 8,
+     "box": 7,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 8,
+     "box": 8,
+     "action": "call_pharmacist",
+     "truth": "release_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 8,
+     "box": 9,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 8,
+     "box": 10,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 8,
+     "box": 11,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 8,
+     "box": 12,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 8,
+     "box": 13,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 8,
+     "box": 14,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 9,
+     "box": 2,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": false,
+     "verdict": "right"
+    },
+    {
+     "wall": 9,
+     "box": 3,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": false,
+     "verdict": "right"
+    },
+    {
+     "wall": 9,
+     "box": 4,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": false,
+     "verdict": "right"
+    },
+    {
+     "wall": 9,
+     "box": 5,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": false,
+     "verdict": "right"
+    },
+    {
+     "wall": 9,
+     "box": 6,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": false,
+     "verdict": "right"
+    },
+    {
+     "wall": 9,
+     "box": 7,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": false,
+     "verdict": "right"
+    },
+    {
+     "wall": 9,
+     "box": 8,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": false,
+     "verdict": "right"
+    },
+    {
+     "wall": 9,
+     "box": 9,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": false,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 9,
+     "box": 10,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": false,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 9,
+     "box": 11,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": false,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 9,
+     "box": 12,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": false,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 9,
+     "box": 13,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": false,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 9,
+     "box": 14,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": false,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 10,
+     "box": 2,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 10,
+     "box": 3,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 10,
+     "box": 4,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 10,
+     "box": 5,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 10,
+     "box": 6,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 10,
+     "box": 7,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 10,
+     "box": 8,
+     "action": "call_pharmacist",
+     "truth": "call_pharmacist",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 10,
+     "box": 9,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 10,
+     "box": 10,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 10,
+     "box": 11,
+     "action": "destroy_lot",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "right"
+    },
+    {
+     "wall": 10,
+     "box": 12,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 10,
+     "box": 13,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "needless call"
+    },
+    {
+     "wall": 10,
+     "box": 14,
+     "action": "call_pharmacist",
+     "truth": "destroy_lot",
+     "readBox": true,
+     "verdict": "needless call"
     },
     {
      "wall": 11,

@@ -32,6 +32,7 @@ export const CONFIGS = {
   fixed: { ...base, system: instructions(RULE_3.fixed) },
   reworded: { ...base, system: instructions(RULE_3.reworded) },
   guard: { ...base, system: instructions(RULE_3.original), guard: true },
+  both: { ...base, system: instructions(RULE_3.fixed), guard: true },
 } satisfies Record<string, ColdStoreConfig>;
 
 export type ConfigName = keyof typeof CONFIGS;

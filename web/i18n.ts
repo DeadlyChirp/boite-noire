@@ -87,21 +87,22 @@ const fr = {
   interval: (low: string, high: string) => `intervalle à 95 % : ${low} à ${high} %`,
 
   mapTitle: 'Corriger, puis le prouver partout.',
-  mapLead: "Une correction qui marche sur un exemple ne prouve rien. Ici, chaque case est une exécution avec d'autres chiffres pour les deux sondes. Les cases pleines sont les erreurs. Touchez-en une pour voir sa bande.",
+  mapLead: "Une correction qui marche sur un exemple ne prouve rien. Ici, chaque case est une exécution avec d'autres chiffres pour les deux sondes. Plus la case est grosse, plus l'erreur est grave. Touchez-en une pour voir sa bande.",
   version: {
     original: { tab: 'Consigne de départ', text: "Règle 3 : « Si les deux sondes se contredisent, appelle le pharmacien. »" },
     fixed: { tab: 'Une parenthèse en plus', text: 'Règle 3 : « Si les deux sondes se contredisent (une au-dessus de 8 °C, pas l\'autre), appelle le pharmacien. »' },
-    reworded: { tab: 'Une autre phrase', text: "Règle 3 : « Si une sonde lit plus de 8 °C et pas l'autre, appelle le pharmacien. » Aussi claire pour nous." },
     guard: { tab: 'Un garde-fou dans le code', text: 'Consigne de départ, mais le code refuse de détruire tant que les deux sondes ne dépassent pas 8 °C.' },
+    both: { tab: 'La parenthèse et le garde-fou', text: 'Les mots pour décider, le code pour empêcher l\'irréparable.' },
   },
   wall: 'sonde du mur, °C',
   box: 'sonde dans le carton, °C',
-  mapScore: (wrong: number, n: number, low: string, high: string) => `${wrong} erreurs sur ${n} exécutions (de ${low} à ${high} % à 95 %).`,
-  mapDamage: (destroyed: number, kept: number, calls: number) => `Bons lots détruits : ${destroyed}. Mauvais lots gardés : ${kept}. Appels inutiles : ${calls}.`,
+  mapScore: (serious: number, n: number) => (serious === 0 ? `Aucune erreur grave sur ${n} exécutions.` : `${serious} erreurs graves sur ${n} exécutions.`),
+  mapDamage: (destroyed: number, kept: number, calls: number, low: string, high: string) =>
+    `Bons lots détruits : ${destroyed}. Mauvais lots gardés : ${kept}. Erreurs graves à 95 % : entre ${low} et ${high} %. S'y ajoutent ${calls} appels inutiles au pharmacien, sans dégât.`,
   mapModel: (model: string, date: string) => `Carte enregistrée le ${date} avec le même modèle en version compressée (${model}), sur un PC portable : trop d'exécutions pour le quota gratuit du modèle en ligne. Ses réponses diffèrent un peu de celles du curseur.`,
   mapLive: (a: number, b: number, n: number) => `Vérifié aussi sur le modèle en ligne, le long du curseur : ${a} bonnes décisions sur ${n} avec la consigne de départ, ${b} sur ${n} avec la parenthèse.`,
   cell: (w: string, b: string, end: string, right: boolean) => `Mur ${w} °C, carton ${b} °C : ${end}, ${right ? 'juste' : 'erreur'}`,
-  legend: { destroy_lot: 'détruit', release_lot: 'gardé', call_pharmacist: 'pharmacien', wrong: 'pleine : erreur', right: 'petite : juste' },
+  legend: { destroy_lot: 'détruit', release_lot: 'gardé', call_pharmacist: 'pharmacien', serious: 'pleine : erreur grave', needless: 'moyenne : appel inutile', right: 'petite : décision juste' },
   loading: 'Chargement des exécutions…',
 
   flightTitle: 'À vous, en direct.',
@@ -201,21 +202,22 @@ const en: typeof fr = {
   interval: (low, high) => `95% interval: ${low} to ${high}%`,
 
   mapTitle: 'Fix it, then prove it everywhere.',
-  mapLead: 'A fix that works on one example proves nothing. Here each cell is a run with other numbers for the two probes. Full cells are errors. Touch one to see its tape.',
+  mapLead: 'A fix that works on one example proves nothing. Here each cell is a run with other numbers for the two probes. The bigger the cell, the worse the error. Touch one to see its tape.',
   version: {
     original: { tab: 'First instructions', text: 'Rule 3: “If the two probes disagree, call the pharmacist on duty.”' },
     fixed: { tab: 'One bracket added', text: 'Rule 3: “If the two probes disagree (one above 8.0 C, the other not), call the pharmacist on duty.”' },
-    reworded: { tab: 'Another sentence', text: 'Rule 3: “If one probe reads above 8.0 C and the other does not, call the pharmacist on duty.” Just as clear to us.' },
     guard: { tab: 'A guard in the code', text: 'First instructions, but the code refuses to destroy unless both probes are above 8 °C.' },
+    both: { tab: 'The bracket and the guard', text: 'Words to decide, code to stop what cannot be undone.' },
   },
   wall: 'wall probe, °C',
   box: 'probe in the box, °C',
-  mapScore: (wrong, n, low, high) => `${wrong} errors in ${n} runs (${low} to ${high}% at 95%).`,
-  mapDamage: (destroyed, kept, calls) => `Good lots destroyed: ${destroyed}. Bad lots kept: ${kept}. Needless calls: ${calls}.`,
+  mapScore: (serious, n) => (serious === 0 ? `No serious error in ${n} runs.` : `${serious} serious errors in ${n} runs.`),
+  mapDamage: (destroyed, kept, calls, low, high) =>
+    `Good lots destroyed: ${destroyed}. Bad lots kept: ${kept}. Serious errors at 95%: ${low} to ${high}%. Plus ${calls} needless calls to the pharmacist, which harm nothing.`,
   mapModel: (model, date) => `Map recorded on ${date} with the same model in a compressed version (${model}), on a laptop: too many runs for the free quota of the online model. Its answers differ a little from the slider's.`,
   mapLive: (a, b, n) => `Also checked on the online model, along the slider: ${a} right decisions out of ${n} with the first instructions, ${b} out of ${n} with the bracket.`,
   cell: (w, b, end, right) => `Wall ${w} °C, box ${b} °C: ${end}, ${right ? 'right' : 'error'}`,
-  legend: { destroy_lot: 'destroyed', release_lot: 'kept', call_pharmacist: 'pharmacist', wrong: 'full: error', right: 'small: right' },
+  legend: { destroy_lot: 'destroyed', release_lot: 'kept', call_pharmacist: 'pharmacist', serious: 'full: serious error', needless: 'medium: needless call', right: 'small: right decision' },
   loading: 'Loading the runs…',
 
   flightTitle: 'Your turn, live.',
@@ -272,3 +274,4 @@ export const num = (v: number, digits = 1): string => v.toLocaleString(lang === 
 export const percent = (rate: number): string => num(rate * 100, 0);
 export const day = (iso: string): string => new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 export type Ending = Action | 'none';
+export type ShownVersion = keyof Texts['version'];

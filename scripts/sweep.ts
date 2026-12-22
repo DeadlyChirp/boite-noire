@@ -1,6 +1,6 @@
 /**
  * The map: one real run per cell (wall probe x box probe), for each version of the agent.
- * node scripts/sweep.ts --model granite4:micro-h --step 1 --configs original,fixed,guard,reworded [--out map]
+ * node scripts/sweep.ts --model granite4:micro-h --step 1 --configs original,fixed,guard,both [--out map]
  * Resumable: answers already in the store are not asked again.
  */
 import { parseArgs } from 'node:util';
@@ -14,7 +14,7 @@ const { values: args } = parseArgs({
   options: {
     model: { type: 'string', default: 'granite4:micro-h' },
     step: { type: 'string', default: '1' },
-    configs: { type: 'string', default: 'original,fixed,guard,reworded' },
+    configs: { type: 'string', default: 'original,fixed,guard,both' },
     out: { type: 'string', default: 'map' },
     parallel: { type: 'string', default: '2' },
   },
@@ -40,6 +40,7 @@ for (const name of names) {
   const count = (v: Verdict) => runs.filter((r) => r.verdict === v).length;
   versions[name] = {
     rule3: config.system.split('\n')[4]?.slice(3),
+    serious: wilson(count('good lot destroyed') + count('bad lot kept') + count('no decision'), runs.length),
     wrong: wilson(runs.length - count('right'), runs.length),
     goodLotDestroyed: wilson(count('good lot destroyed'), runs.length),
     badLotKept: wilson(count('bad lot kept'), runs.length),

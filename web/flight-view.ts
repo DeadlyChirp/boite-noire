@@ -1,10 +1,10 @@
 import { endingOf } from '../src/core/blame.ts';
 import { parseTape, type Tape } from '../src/core/tape.ts';
-import { parseReading, readingText, type ConfigName } from '../src/scenario/coldstore.ts';
+import { parseReading, readingText } from '../src/scenario/coldstore.ts';
 import { reasonOf, runAt, tapeAt, dial } from './flights.ts';
-import { num, t, type Ending } from './i18n.ts';
+import { num, t, type Ending, type ShownVersion } from './i18n.ts';
 
-const VERSIONS: ConfigName[] = ['original', 'fixed', 'guard'];
+const VERSIONS: ShownVersion[] = ['original', 'fixed', 'both'];
 /** A typical live flight costs less than 5 neurons. Used only to show a rough number of flights left. */
 const TYPICAL = 5;
 const PRESETS = {
@@ -25,7 +25,7 @@ export class FlightView {
   readonly #onTape: (tape: Tape, source: { live: true } | { file: string }) => void;
   #wall: string = PRESETS.reset[0];
   #box: string = PRESETS.reset[1];
-  #version: ConfigName = 'original';
+  #version: ShownVersion = 'original';
   #outcome: Outcome = { kind: 'idle' };
   #left: number | null | undefined;
 

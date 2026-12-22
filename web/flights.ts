@@ -6,10 +6,10 @@ import { record } from '../src/core/recorder.ts';
 import { Store, throughStore } from '../src/core/store.ts';
 import type { Tape } from '../src/core/tape.ts';
 import type { ModelAnswer } from '../src/core/types.ts';
-import { coldStoreAgent, CONFIGS, readingText, world, type ColdStoreConfig, type ConfigName } from '../src/scenario/coldstore.ts';
+import { coldStoreAgent, CONFIGS, readingText, world, type ColdStoreConfig } from '../src/scenario/coldstore.ts';
 import type { Verdict } from '../src/scenario/rule.ts';
 import dialAnswers from './data/dial-answers.json';
-import type { Ending } from './i18n.ts';
+import type { Ending, ShownVersion } from './i18n.ts';
 
 export interface DialRun { wall: number; action: Ending; detail: string; verdict: Verdict; hash: string }
 export const dial = { ...dialData, forks: dialData.forks as DialRun[] };
@@ -47,15 +47,15 @@ export interface MapData {
   model: string;
   recordedOn: string;
   axis: number[];
-  versions: Partial<Record<ConfigName, {
-    wrong: { k: number; n: number; low: number; high: number };
+  versions: Record<ShownVersion, {
+    serious: { k: number; n: number; low: number; high: number };
     goodLotDestroyed: { k: number };
     badLotKept: { k: number };
     needlessCall: { k: number };
     runs: { wall: number; box: number; action: Ending; verdict: Verdict }[];
-  }>>;
+  }>;
 }
-export interface LoadedMap { data: MapData; tape(version: ConfigName, wall: number, box: number): Promise<Tape> }
+export interface LoadedMap { data: MapData; tape(version: ShownVersion, wall: number, box: number): Promise<Tape> }
 
 export async function loadMap(): Promise<LoadedMap> {
   const [{ default: raw }, { default: answers }] = await Promise.all([import('../results/map.json'), import('./data/map-answers.json')]);

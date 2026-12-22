@@ -1,17 +1,19 @@
-import type { ConfigName } from '../src/scenario/coldstore.ts';
-import { LIMIT } from '../src/scenario/rule.ts';
+import { LIMIT, type Verdict } from '../src/scenario/rule.ts';
 import { live, loadMap, type LoadedMap } from './flights.ts';
-import { day, num, percent, t } from './i18n.ts';
+import { day, num, percent, t, type ShownVersion } from './i18n.ts';
 
-const VERSIONS: ConfigName[] = ['original', 'fixed', 'reworded', 'guard'];
+const VERSIONS: ShownVersion[] = ['original', 'fixed', 'guard', 'both'];
+
+/** The bigger the cell, the worse the decision. */
+const weight = (verdict: Verdict) => (verdict === 'right' ? 'right' : verdict === 'needless call' ? 'needless' : 'serious');
 
 export class MapView {
   readonly #root: HTMLElement;
-  readonly #onCell: (map: LoadedMap, version: ConfigName, wall: number, box: number) => void;
+  readonly #onCell: (map: LoadedMap, version: ShownVersion, wall: number, box: number) => void;
   #map: LoadedMap | null = null;
-  #version: ConfigName = 'original';
+  #version: ShownVersion = 'original';
 
-  constructor(root: HTMLElement, onCell: (map: LoadedMap, version: ConfigName, wall: number, box: number) => void) {
+  constructor(root: HTMLElement, onCell: (map: LoadedMap, version: ShownVersion, wall: number, box: number) => void) {
     this.#root = root;
     this.#onCell = onCell;
     // The map is heavy, so it is fetched only when the visitor comes near.
@@ -34,12 +36,12 @@ export class MapView {
       return;
     }
     const { axis, versions, model, recordedOn } = map.data;
-    const version = versions[this.#version]!;
+    const version = versions[this.#version];
 
     const tabs = document.createElement('div');
     tabs.className = 'versions';
     tabs.setAttribute('role', 'group');
-    for (const name of VERSIONS.filter((v) => versions[v])) {
+    for (const name of VERSIONS) {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = t().version[name].tab;
@@ -70,7 +72,7 @@ export class MapView {
         const run = version.runs.find((r) => r.wall === wall && r.box === box)!;
         const cell = document.createElement('button');
         cell.type = 'button';
-        cell.className = `cell ${run.action} ${run.verdict === 'right' ? 'right' : 'wrong'}`;
+        cell.className = `cell ${run.action} ${weight(run.verdict)}`;
         cell.style.gridArea = `${row + 1} / ${column + 2}`;
         const label = t().cell(num(wall), num(box), t().done[run.action], run.verdict === 'right');
         cell.setAttribute('aria-label', label);
@@ -104,14 +106,14 @@ export class MapView {
     xName.textContent = t().wall;
     plot.append(yName, grid, xName);
 
-    const { wrong, goodLotDestroyed, badLotKept, needlessCall } = version;
+    const { serious, goodLotDestroyed, badLotKept, needlessCall } = version;
     const score = document.createElement('div');
     score.className = 'score';
     const total = document.createElement('p');
     total.className = 'total';
-    total.textContent = t().mapScore(wrong.k, wrong.n, percent(wrong.low), percent(wrong.high));
+    total.textContent = t().mapScore(serious.k, serious.n);
     const damage = document.createElement('p');
-    damage.textContent = t().mapDamage(goodLotDestroyed.k, badLotKept.k, needlessCall.k);
+    damage.textContent = t().mapDamage(goodLotDestroyed.k, badLotKept.k, needlessCall.k, percent(serious.low), percent(serious.high));
     const legend = document.createElement('p');
     legend.className = 'legend';
     for (const [cls, name] of Object.entries(t().legend)) {
