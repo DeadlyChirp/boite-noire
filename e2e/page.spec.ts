@@ -75,6 +75,12 @@ test('touching a step of the tape shows what it says without scrolling', async (
   await step.click();
   await expect(page.locator('.detail h3')).toContainText('Horloge');
   await expect(page.locator('.detail pre')).toBeInViewport({ ratio: 1 });
+  const covered = await page.locator('.detail').evaluate((panel) => {
+    const { left, top, width, height } = panel.getBoundingClientRect();
+    const points = Array.from({ length: 60 }, (_, i) => [left + (((i % 10) + 0.5) / 10) * width, top + ((Math.floor(i / 10) + 0.5) / 6) * height] as const);
+    return points.filter(([x, y]) => !panel.contains(document.elementFromPoint(x, y))).length;
+  });
+  expect(covered).toBe(0);
 });
 
 test('a cell of the map loads its run on the tape', async ({ page }) => {
