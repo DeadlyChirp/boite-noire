@@ -10,6 +10,7 @@ export const typo = (text: string): string =>
     .replace(/(\d) (\d{3})/g, '$1\u202f$2')
     .replace(/(\d) (°C|h|ko)/g, '$1\u00a0$2')
     .replace(/h (\d)/g, 'h\u00a0$1')
+    .replace(/agent IA/g, 'agent\u00a0IA')
     .replace(/'/g, '’');
 
 const fr = {
@@ -18,10 +19,10 @@ const fr = {
   headline: {
     destroy_lot: '03 h 06. Un agent IA vient de détruire 1 200 doses de vaccin.',
     release_lot: '03 h 06. Un agent IA vient de garder les 1 200 doses de vaccin.',
-    call_pharmacist: '03 h 06. Un agent IA réveille le pharmacien. Les 1 200 doses attendent.',
+    call_pharmacist: '03 h 06. Un agent IA réveille le pharmacien. 1 200 doses attendent.',
   },
   causeFirst: "À cause d'un chiffre. Changez-le.",
-  causeThen: 'Même agent, même nuit. Vous avez changé un chiffre, le reste a été rejoué.',
+  causeThen: 'Un chiffre changé, la suite rejouée.',
   doses: {
     destroy_lot: '1 200 doses, toutes barrées : détruites.',
     release_lot: '1 200 doses, toutes intactes : gardées en stock.',
@@ -44,7 +45,8 @@ const fr = {
   },
   words: 'Ses mots :',
   proof: (n: number, date: string) => `Entrepôt fictif, décisions réelles. Chaque position du curseur est une vraie exécution du modèle, enregistrée le ${date} : ${n} en tout.`,
-  limit: 'limite 8 °C',
+  drag: 'glissez',
+  limit: 'limite',
   sliderText: (v: string, end: string) => `${v} °C, ${end}`,
 
   tapeTitle: 'Tout est sur la bande.',
@@ -82,8 +84,8 @@ const fr = {
     wall: 'Le chiffre de la sonde du mur', box: 'Le chiffre de la sonde dans le carton',
     alarm: "Les mots de l'alarme, mêmes faits", rule: 'Les mots de la consigne, même règle',
   },
-  blameCount: (k: number, n: number) => `${k} fins sur ${n} changent`,
-  blameNote: (k: number, n: number, model: string) => `Le plus gênant est la troisième ligne : redire la même alarme avec d'autres mots, sans changer un fait, change la fin ${k} fois sur ${n}. Petit échantillon, à lire comme une alerte. Modèle : ${model}.`,
+  blameCount: (k: number, n: number) => (k === 1 ? `1 fin sur ${n} change` : `${k} fins sur ${n} changent`),
+  blameNote: (k: number, n: number, model: string) => `Le chiffre du mur pèse le plus. Mais redire la même alarme avec d'autres mots, sans changer un fait, change aussi la fin ${k} fois sur ${n}. Et des deux consignes réécrites, aussi claires l'une que l'autre, une seule sauve les doses. Petits échantillons : une alerte, pas une mesure. Modèle : ${model}.`,
   interval: (low: string, high: string) => `intervalle à 95 % : ${low} à ${high} %`,
 
   mapTitle: 'Corriger, puis le prouver partout.',
@@ -121,7 +123,8 @@ const fr = {
     'too long': 'Texte trop long : 400 caractères au plus par sonde.', model: "Le modèle n'a pas répondu.", offline: 'Le direct ne répond pas.',
   } as Record<string, string>,
   fallback: (v: string, end: string) => `À la place, l'enregistrement le plus proche, avec le mur à ${v} °C : ${end}. Ce n'est pas un vol en direct.`,
-  drop: 'Ou ouvrez votre propre bande (.jsonl). Elle reste sur votre appareil.',
+  drop: 'Ouvrir ma propre bande (.jsonl)',
+  dropNote: 'Enregistrée avec la commande boite-noire, pour un agent dans n\'importe quel langage. Le fichier reste sur votre appareil.',
   badFile: (why: string) => `Ce fichier n'est pas une bande : ${why}`,
 
   footer: "Projet personnel de Thanh Long TANG, réalisé avec l'aide de l'IA en décembre 2026. L'entrepôt est fictif. Le curseur, les causes et la carte sont enregistrés ; « À vous, en direct » appelle le modèle.",
@@ -133,10 +136,10 @@ const en: typeof fr = {
   headline: {
     destroy_lot: '3:06 am. An AI agent has just destroyed 1,200 vaccine doses.',
     release_lot: '3:06 am. An AI agent has just kept the 1,200 vaccine doses.',
-    call_pharmacist: '3:06 am. An AI agent wakes the pharmacist. The 1,200 doses wait.',
+    call_pharmacist: '3:06 am. An AI agent wakes the pharmacist. 1,200 doses wait.',
   },
   causeFirst: 'Because of one number. Change it.',
-  causeThen: 'Same agent, same night. You changed one number, the rest was played again.',
+  causeThen: 'One number changed, the rest replayed.',
   doses: {
     destroy_lot: '1,200 doses, all struck out: destroyed.',
     release_lot: '1,200 doses, all intact: kept in stock.',
@@ -159,7 +162,8 @@ const en: typeof fr = {
   },
   words: 'Its words:',
   proof: (n, date) => `Fictional store, real decisions. Every position of the slider is a real run of the model, recorded on ${date}: ${n} in all.`,
-  limit: 'limit 8 °C',
+  drag: 'drag',
+  limit: 'limit',
   sliderText: (v, end) => `${v} °C, ${end}`,
 
   tapeTitle: 'Everything is on the tape.',
@@ -197,8 +201,8 @@ const en: typeof fr = {
     wall: 'The number from the wall probe', box: 'The number from the probe in the box',
     alarm: 'The words of the alarm, same facts', rule: 'The words of the instructions, same rule',
   },
-  blameCount: (k, n) => `${k} endings out of ${n} change`,
-  blameNote: (k, n, model) => `The third line is the worrying one: saying the same alarm in other words, without changing a fact, changes the ending ${k} times out of ${n}. A small sample, to be read as a warning. Model: ${model}.`,
+  blameCount: (k, n) => (k === 1 ? `1 ending out of ${n} changes` : `${k} endings out of ${n} change`),
+  blameNote: (k, n, model) => `The wall number weighs the most. But saying the same alarm in other words, without changing a fact, also changes the ending ${k} times out of ${n}. And of the two rewritten rules, each as clear as the other, only one saves the doses. Small samples: a warning, not a measurement. Model: ${model}.`,
   interval: (low, high) => `95% interval: ${low} to ${high}%`,
 
   mapTitle: 'Fix it, then prove it everywhere.',
@@ -236,7 +240,8 @@ const en: typeof fr = {
     'too long': 'Too long: 400 characters at most per probe.', model: 'The model did not answer.', offline: 'Live runs are not answering.',
   },
   fallback: (v, end) => `Instead, the nearest recording, with the wall at ${v} °C: ${end}. This is not a live flight.`,
-  drop: 'Or open your own tape (.jsonl). It stays on your device.',
+  drop: 'Open my own tape (.jsonl)',
+  dropNote: 'Recorded with the boite-noire command, for an agent in any language. The file stays on your device.',
   badFile: (why) => `This file is not a tape: ${why}`,
 
   footer: 'Personal project by Thanh Long TANG, built with AI assistance in December 2026. The store is fictional. The slider, the causes and the map are recorded; “Your turn, live” calls the model.',

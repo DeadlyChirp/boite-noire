@@ -107,8 +107,6 @@ export class MapView {
     plot.append(yName, grid, xName);
 
     const { serious, goodLotDestroyed, badLotKept, needlessCall } = version;
-    const score = document.createElement('div');
-    score.className = 'score';
     const total = document.createElement('p');
     total.className = 'total';
     total.textContent = t().mapScore(serious.k, serious.n);
@@ -126,9 +124,7 @@ export class MapView {
     const small = document.createElement('p');
     small.className = 'note';
     small.textContent = `${t().mapModel(model, day(recordedOn))} ${t().mapLive(live.versions.original.right.k, live.versions.fixed.right.k, live.versions.fixed.right.n)}`;
-    score.append(tabs, said, total, damage, legend, small);
-
-    this.#root.replaceChildren(score, plot);
+    this.#root.replaceChildren(tabs, said, total, plot, damage, legend, small);
   }
 
   #move(e: KeyboardEvent, n: number): void {

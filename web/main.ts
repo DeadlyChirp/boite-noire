@@ -43,7 +43,7 @@ function paint(): void {
   $('#why').textContent = why(run);
   $('#words').textContent = reasonOf(run.detail);
   $('#doses').setAttribute('aria-label', t().doses[action]);
-  document.body.dataset.ending = action;
+  document.body.classList.toggle('touched', touched);
 }
 
 /** The frames after the changed one are printed again: they were re-run, the ones before were not. */

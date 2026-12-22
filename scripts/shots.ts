@@ -19,7 +19,7 @@ for (const [name, width, height] of [['d', 1280, 800], ['m', 375, 740]] as const
   await page.waitForTimeout(900);
   await page.screenshot({ path: `${folder}/${name}-3-keep.png` });
   for (const id of ['tape-section', 'blame-section', 'map-section', 'flight-section']) {
-    await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+    await page.locator(`#${id}`).evaluate((e) => e.scrollIntoView());
     await page.waitForTimeout(500);
   }
   await page.waitForTimeout(800);

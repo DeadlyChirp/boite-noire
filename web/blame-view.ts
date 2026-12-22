@@ -28,7 +28,16 @@ export function renderBlame(root: HTMLElement, note: HTMLElement): void {
     const strong = document.createElement('b');
     strong.textContent = t().blameCount(step.changed.k, step.changed.n);
     count.append(strong, ' ', t().interval(percent(step.changed.low), percent(step.changed.high)));
-    row.append(title, cells, count);
+    const plot = document.createElement('div');
+    plot.append(cells);
+    const ends = [step.runs[0]!, step.runs.at(-1)!].map((r) => Number(r.label));
+    if (!ends.some(Number.isNaN)) {
+      const axis = document.createElement('p');
+      axis.className = 'axis';
+      axis.append(...ends.map((v) => Object.assign(document.createElement('span'), { textContent: `${num(v, 0)} °C` })));
+      plot.append(axis);
+    }
+    row.append(title, plot, count);
     return row;
   }));
   const { k, n } = blame.steps.alarm.changed;

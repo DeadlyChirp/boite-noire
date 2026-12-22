@@ -81,7 +81,7 @@ export class FlightView {
       const label = document.createElement('label');
       label.append(name);
       const area = document.createElement('textarea');
-      area.rows = 3;
+      area.rows = 2;
       area.maxLength = 400;
       area.spellcheck = false;
       area.value = value;
@@ -116,11 +116,13 @@ export class FlightView {
     const budget = document.createElement('p');
     budget.className = 'note';
     budget.textContent = this.#left === undefined ? '' : this.#left === null ? t().budgetOffline : t().budget(Math.floor(this.#left / TYPICAL));
-    form.append(
-      field(t().flightWall, this.#wall, (v) => { this.#wall = v; }),
-      field(t().flightBox, this.#box, (v) => { this.#box = v; }),
-      presets, versions, go, budget,
-    );
+    const probes = document.createElement('div');
+    probes.className = 'probes';
+    probes.append(field(t().flightWall, this.#wall, (v) => { this.#wall = v; }), field(t().flightBox, this.#box, (v) => { this.#box = v; }), presets);
+    const launch = document.createElement('div');
+    launch.className = 'launch';
+    launch.append(versions, go, budget);
+    form.append(probes, launch);
     form.addEventListener('submit', (e) => { e.preventDefault(); void this.#fly(); });
 
     this.#root.replaceChildren(form, this.#result(), this.#fileInput());
@@ -161,11 +163,14 @@ export class FlightView {
   }
 
   #fileInput(): HTMLElement {
+    const block = document.createElement('div');
+    block.className = 'file';
     const label = document.createElement('label');
-    label.className = 'file';
+    label.className = 'pick';
     label.append(t().drop);
     const input = document.createElement('input');
     input.type = 'file';
+    input.className = 'sr';
     input.accept = '.jsonl,application/x-ndjson,application/json';
     input.addEventListener('change', async () => {
       const file = input.files?.[0];
@@ -180,6 +185,10 @@ export class FlightView {
       }
     });
     label.append(input);
-    return label;
+    const note = document.createElement('p');
+    note.className = 'note';
+    note.textContent = t().dropNote;
+    block.append(label, note);
+    return block;
   }
 }

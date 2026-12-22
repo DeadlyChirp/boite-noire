@@ -14,14 +14,14 @@
         <button class="lang" id="lang" type="button"></button>
         <h1 id="headline" aria-live="polite"></h1>
         <p class="cause" id="cause"></p>
-        <canvas id="doses" role="img"></canvas>
+        <div class="crates"><canvas id="doses" role="img"></canvas></div>
       </section>
 
       <section class="strip" id="strip">
         <div class="frame before"><span data-t="frameAlarm"></span><b id="f-alarm"></b></div>
         <div class="frame reading" id="number">
           <label for="dial" data-t="frameWall"></label>
-          <output id="value" for="dial"></output>
+          <span class="digits"><output id="value" for="dial"></output><span class="drag" id="drag"><svg viewBox="0 0 44 14" aria-hidden="true"><path d="M8 1 2 7l6 6M2 7h40M36 1l6 6-6 6" /></svg><span data-t="drag"></span></span></span>
         </div>
         <div class="frame after"><span data-t="frameBox"></span><b id="f-box"></b></div>
         <div class="frame after ending"><span data-t="frameEnd"></span><b id="f-end"></b></div>

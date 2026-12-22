@@ -46,10 +46,10 @@ export class Doses {
     const density = Math.min(devicePixelRatio, 2);
     this.#canvas.width = Math.round(width * density);
     this.#canvas.height = Math.round(height * density);
-    // The number of columns, among the divisors of 1,200, that gives marks closest to the shape of a vial (1 to 1.7).
+    // The number of columns, among the divisors of 1,200, that gives marks closest to the shape of a vial (1 to 1.6).
     let best = Infinity;
     for (const columns of [24, 25, 30, 40, 48, 50, 60, 75, 80, 100, 120]) {
-      const gap = Math.abs(Math.log((height / (COUNT / columns)) / (width / columns) / 1.7));
+      const gap = Math.abs(Math.log((height / (COUNT / columns)) / (width / columns) / 1.6));
       if (gap < best) { best = gap; this.#columns = columns; }
     }
     this.#request();
@@ -70,7 +70,7 @@ export class Doses {
       const turn = Math.min(1, Math.max(0, (age - distance * WAVE) / FLIP));
       const ending = turn < 0.5 ? this.#from : this.#to;
       const squash = turn > 0 && turn < 1 ? Math.abs(turn * 2 - 1) : 1;
-      this.#vial((column + 0.5) * cellW, (row + 0.5) * cellH, cellW * 0.52 * squash, cellH * 0.74, ending);
+      this.#vial((column + 0.5) * cellW, (row + 0.5) * cellH, cellW * 0.62 * squash, cellH * 0.8, ending);
     }
     if (age < WAVE * 1.2 + FLIP) this.#request();
   }
@@ -80,24 +80,20 @@ export class Doses {
     const left = x - w / 2;
     const top = y - h / 2;
     const cap = h * 0.2;
-    if (ending === 'destroy_lot') {
-      g.strokeStyle = '#17120e';
-      g.lineWidth = Math.max(1, h * 0.09);
+    if (ending !== 'call_pharmacist') {
+      g.fillStyle = ending === 'release_lot' ? '#fffdf7' : '#17120e';
+      g.fillRect(left, top + cap * 1.3, w, h - cap * 1.3);
+      g.fillRect(left + w * 0.2, top, w * 0.6, cap);
+      if (ending === 'release_lot') return;
+      g.strokeStyle = '#ff4f00';
+      g.lineWidth = Math.max(1.2, h * 0.13);
       g.beginPath();
-      g.moveTo(left, top);
-      g.lineTo(left + w, top + h);
-      g.moveTo(left + w, top);
-      g.lineTo(left, top + h);
+      g.moveTo(left - 1, top + h);
+      g.lineTo(left + w + 1, top + cap);
       g.stroke();
       return;
     }
-    if (ending === 'release_lot') {
-      g.fillStyle = '#fffdf7';
-      g.fillRect(left, top + cap * 1.3, w, h - cap * 1.3);
-      g.fillRect(left + w * 0.2, top, w * 0.6, cap);
-      return;
-    }
-    const line = Math.max(1, h * 0.08);
+    const line = Math.max(1.2, h * 0.1);
     g.strokeStyle = '#fffdf7';
     g.lineWidth = line;
     g.strokeRect(left + line / 2, top + cap * 1.3 + line / 2, Math.max(0, w - line), h - cap * 1.3 - line);

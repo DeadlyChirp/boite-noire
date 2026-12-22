@@ -44,6 +44,7 @@ function raw(e: TapeEvent): string {
     const said = messages.map((m) => `[${m.role}] ${m.content}${(m.tool_calls ?? []).map((c) => `→ ${c.function.name} ${c.function.arguments}`).join('')}`);
     return [...said, `[tools] ${tools.map((x) => x.function.name).join(', ')}`, JSON.stringify(rest)].join('\n\n');
   }
+  if (e.kind === 'tool.result') return e.data.content;
   if (e.kind === 'run.end') return `${e.data.action}\n${reasonOf(e.data.detail)}`;
   return JSON.stringify(e.data, null, 2);
 }

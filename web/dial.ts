@@ -93,7 +93,8 @@ export class Dial {
     const cell = width / this.#runs.length;
     for (const i of this.#seen) {
       g.fillStyle = INK[this.#runs[i]!.action];
-      g.fillRect(i * cell, 0, cell + 0.5, height);
+      const left = Math.floor(i * cell);
+      g.fillRect(left, 0, Math.ceil((i + 1) * cell) - left, height);
     }
   }
 }
