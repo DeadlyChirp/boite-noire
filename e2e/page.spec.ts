@@ -67,6 +67,12 @@ test('replay runs in the browser without the model, forging a digit is caught', 
   await expect(page.locator('#verdict')).toContainText('0 appel au modèle');
   await page.locator('#tamper').click();
   await expect(page.locator('#verdict')).toContainText("l’événement 5");
+  const forged = page.locator('.event.break');
+  await expect(forged).toContainText('8,4');
+  await expect(forged).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#replay').click();
+  await expect(page.locator('#verdict')).toContainText('0 appel au modèle');
+  await expect(forged).toHaveCount(0);
 });
 
 test('touching a step of the tape shows what it says without scrolling', async ({ page }) => {
@@ -87,7 +93,7 @@ test('a cell of the map loads its run on the tape', async ({ page }) => {
   await page.locator('#map-section').scrollIntoViewIfNeeded();
   await page.locator('.grid .cell[aria-label^="Mur 9,0"][aria-label*="carton 5,0"]').click();
   await expect(page.locator('#which')).toContainText('une case de la carte');
-  await expect(page.locator('.event.k-run-end')).toContainText('détruit');
+  await expect(page.locator('.event.k-run-end')).toContainText('détruire');
 });
 
 test('a live flight lands on the tape and can be replayed', async ({ page }) => {
@@ -96,7 +102,7 @@ test('a live flight lands on the tape and can be replayed', async ({ page }) => 
   const launch = page.getByRole('button', { name: 'Lancer pour de vrai' });
   await launch.focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.landing')).toContainText('Fin du vol');
+  await expect(page.locator('.landing')).toContainText('Fin de l’essai');
   await expect(launch).toBeFocused();
   await page.getByRole('button', { name: 'Voir la bande' }).click();
   await page.locator('#replay').click();
@@ -106,7 +112,7 @@ test('a live flight lands on the tape and can be replayed', async ({ page }) => 
 test('when the budget is spent, a recorded flight is shown and called recorded', async ({ page }) => {
   await page.route('**/api/fork', (route) => route.fulfill({ status: 429, json: { error: 'budget' } }));
   await page.getByRole('button', { name: 'Lancer pour de vrai' }).click();
-  await expect(page.locator('.landing')).toContainText('n’est pas un vol en direct');
+  await expect(page.locator('.landing')).toContainText('n’est pas du direct');
 });
 
 test('a tape file opens locally, a broken one is explained', async ({ page }) => {

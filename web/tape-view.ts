@@ -29,7 +29,7 @@ function gist(e: TapeEvent): string {
     case 'fork':
       return '';
     case 'run.end':
-      return t().done[e.data.action as Ending] ?? e.data.action;
+      return t().toolName[e.data.action] ?? t().done[e.data.action as Ending] ?? e.data.action;
   }
 }
 
@@ -55,6 +55,8 @@ export class TapeView {
   #tape: Tape = [];
   #open = 0;
   #broken: number | null = null;
+  /** An altered copy, on display only: replaying and saving still use the real tape. */
+  #forged: { tape: Tape; at: number } | null = null;
 
   constructor(root: HTMLElement) {
     this.#root = root;
@@ -74,12 +76,23 @@ export class TapeView {
   /** Opens on what the visitor cares about: the changed event, else the last one read before the decision. */
   async show(tape: Tape): Promise<number | null> {
     this.#tape = tape;
+    this.#forged = null;
     const verdict = await verify(tape);
     this.#broken = verdict.ok ? null : verdict.at;
     const fork = tape.findLastIndex((e) => e.kind === 'fork');
     this.#open = this.#broken ?? (fork >= 0 ? fork + 1 : tape.findLastIndex((e) => e.kind === 'run.end'));
     this.render();
     return this.#broken;
+  }
+
+  showForged(tape: Tape, at: number): void {
+    this.#forged = { tape, at };
+    this.open(at);
+  }
+
+  restore(): void {
+    this.#forged = null;
+    this.render();
   }
 
   open(at: number): void {
@@ -98,9 +111,11 @@ export class TapeView {
   }
 
   render(): void {
-    const n = this.#tape.length;
+    const tape = this.#forged?.tape ?? this.#tape;
+    const broken = this.#forged?.at ?? this.#broken;
+    const n = tape.length;
     if (!n) return;
-    const pen = this.#tape.map((e, i) => ({ x: i + 0.5, y: LANE[e.kind] + 0.5 }));
+    const pen = tape.map((e, i) => ({ x: i + 0.5, y: LANE[e.kind] + 0.5 }));
     const across = pen.map((p, i) => `${i ? `H${p.x}` : `M${p.x}`} ${i ? `V${p.y}` : p.y}`).join('');
     const down = pen.map((p, i) => (i ? `V${p.x}H${p.y}` : `M${p.y} ${p.x}`)).join('');
     const line = (cls: string, path: string, w: number, h: number) =>
@@ -117,7 +132,7 @@ export class TapeView {
       label.textContent = name;
       film.append(label);
     });
-    this.#tape.forEach((e, i) => {
+    tape.forEach((e, i) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = `event k-${e.kind.replace('.', '-')}`;
@@ -125,7 +140,7 @@ export class TapeView {
       button.style.setProperty('--lane', String(LANE[e.kind] + 1));
       button.setAttribute('aria-pressed', String(i === this.#open));
       button.tabIndex = i === this.#open ? 0 : -1;
-      if (this.#broken !== null && i >= this.#broken) button.classList.add('broken');
+      if (broken !== null && i >= broken) button.classList.add(i === broken ? 'break' : 'broken');
       const name = document.createElement('span');
       name.textContent = t().event[e.kind];
       const said = document.createElement('b');
@@ -135,7 +150,7 @@ export class TapeView {
       film.append(button);
     });
 
-    const e = this.#tape[this.#open]!;
+    const e = tape[this.#open]!;
     const detail = document.createElement('div');
     detail.className = 'detail';
     const title = document.createElement('h3');

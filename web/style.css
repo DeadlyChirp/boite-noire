@@ -24,16 +24,17 @@ button { cursor: pointer; }
 .box {
   position: relative;
   display: grid;
-  grid-template-rows: auto auto minmax(150px, 1fr);
+  grid-template-rows: auto auto auto minmax(140px, 1fr);
   gap: 6px;
   min-height: 50svh;
-  padding: 20px var(--edge) 22px;
+  padding: 16px var(--edge) 22px;
   background: var(--orange);
 }
+/* Who and what, in one quiet line, for someone who lands here cold. */
+.byline { padding-right: 84px; margin-bottom: 4px; font-size: 14px; line-height: 1.35; }
 h1 {
   max-width: 1060px;
   min-height: 2em;
-  padding-right: 72px;
   font: 800 clamp(34px, 5vw, 66px)/1 var(--stencil);
   letter-spacing: 0.002em;
 }
@@ -42,7 +43,7 @@ h1 {
 #doses { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lang {
   position: absolute;
-  top: 14px;
+  top: 4px;
   right: var(--edge);
   padding: 8px 0;
   min-height: 44px;
@@ -164,7 +165,9 @@ h2 { font: 800 clamp(36px, 5vw, 64px)/1 var(--stencil); text-wrap: balance; max-
 .event[aria-pressed='true'] span, .event.lit span { color: var(--paper-2); }
 .event.k-fork { background: var(--orange); border-color: var(--ink); color: var(--ink); }
 .event.k-fork span { color: var(--ink); font-weight: 700; }
-.event.broken { border-style: dashed; }
+.event.broken { border-style: dashed; border-color: var(--soft); background: var(--paper-2); color: var(--soft); }
+.event.break { position: relative; }
+.event.break::after { content: '≠'; position: absolute; top: -14px; right: -10px; width: 26px; height: 26px; font: 700 18px/23px var(--text); color: var(--ink); background: var(--orange); border: 1.5px solid var(--ink); border-radius: 50%; }
 .detail { padding: 18px 0 0; }
 .detail h3 { font: 700 16px/1.4 var(--text); }
 .detail h3 span { font-weight: 400; color: var(--soft); }
@@ -259,8 +262,8 @@ h2 { font: 800 clamp(36px, 5vw, 64px)/1 var(--stencil); text-wrap: balance; max-
 footer { margin-top: clamp(64px, 9vw, 120px); padding: 22px var(--edge) 34px; font-size: 14px; background: var(--ink); color: var(--paper); }
 
 @media (max-width: 860px) {
-  .box { min-height: 0; grid-template-rows: auto auto 24svh; padding-top: 12px; }
-  h1 { min-height: 4em; padding-right: 78px; }
+  .box { min-height: 0; grid-template-rows: auto auto auto 22svh; padding-top: 12px; }
+  h1 { min-height: 3em; }
   .strip { grid-template-columns: 0.8fr 1fr 1.35fr; padding-bottom: 22px; }
   .reading { grid-column: 1 / -1; grid-row: 1; flex-direction: column; padding: 10px 0 10px; border-right: 0; }
   .reading output { font-size: clamp(84px, 27vw, 120px); }

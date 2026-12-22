@@ -42,6 +42,7 @@ function paint(): void {
   $('#f-end').textContent = t().ending[action];
   $('#why').textContent = why(run);
   $('#words').textContent = reasonOf(run.detail);
+  $('#proof').textContent = [touched && t().traceKey, t().proof(recording.n, day(recording.recordedOn))].filter(Boolean).join(' ');
   $('#doses').setAttribute('aria-label', t().doses[action]);
   document.body.classList.toggle('touched', touched);
 }
@@ -73,6 +74,8 @@ const dial = new Dial(recording.forks, run.wall, (next, byHand) => {
     doses.show(next.action as Action, dial.position);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) reprint();
   }
+  // The number that moves on its own as an invitation comes back to where it was: the tape stays.
+  if (!byHand) return;
   clearTimeout(settle);
   settle = window.setTimeout(async () => {
     const { wall } = run;
@@ -89,6 +92,7 @@ const flightView = new FlightView($('#flight'), (tape, source) => {
 });
 
 $('#replay').addEventListener('click', async () => {
+  tapeView.restore();
   const tape = tapeView.tape;
   const start = tape.find((e) => e.kind === 'run.start');
   const config = start?.data.config as ColdStoreConfig | undefined;
@@ -116,7 +120,9 @@ $('#tamper').addEventListener('click', async () => {
   const forged = (Number(digits) - 0.1).toFixed(1);
   target.data.content = target.data.content.replace(digits, forged);
   const verdict = await verify(copy);
-  if (!verdict.ok) $('#verdict').textContent = t().tampered(num(Number(digits)), num(Number(forged)), verdict.at);
+  if (verdict.ok) return;
+  tapeView.showForged(copy, verdict.at);
+  $('#verdict').textContent = t().tampered(num(Number(digits)), num(Number(forged)), verdict.at);
 });
 
 function download(name: string, text: string): void {
@@ -140,9 +146,8 @@ function translate(): void {
   $('#lang').textContent = t().langButton;
   $('#lang').setAttribute('aria-label', t().langLabel);
   $('#lang').lang = currentLang() === 'fr' ? 'en' : 'fr';
-  $('#f-alarm').textContent = currentLang() === 'fr' ? recording.clock.replace(':', '\u00a0h\u00a0') : recording.clock;
+  $('#f-alarm').textContent = currentLang() === 'fr' ? recording.clock.replace(':', '\u00a0h\u00a0') : `${recording.clock.replace(/^0/, '')}\u00a0am`;
   $('#f-box').textContent = `${num(recording.incident.box)}\u00a0°C`;
-  $('#proof').textContent = t().proof(recording.n, day(recording.recordedOn));
   $('#footer').textContent = t().footer;
   $('#which').textContent = which();
   $('#verdict').textContent = '';
@@ -159,7 +164,7 @@ function translate(): void {
   }));
   dial.refresh();
   paint();
-  tapeView.render();
+  tapeView.restore();
   renderBlame($('#blame'), $('#blame-note'));
   mapView.render();
   flightView.render();
