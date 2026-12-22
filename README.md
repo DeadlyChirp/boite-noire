@@ -12,7 +12,7 @@ The demo is a fictional vaccine cold store. A real model, `granite-4.0-h-micro`,
 - from 8.0 to 8.9 °C it destroys it, although the second probe says 4.6 °C,
 - at 9.0 °C, a worse reading, it does the right thing and wakes the pharmacist.
 
-Below 3.0 °C and above 9.5 °C the pattern breaks up again. The instructions explain a change above 8.0 °C, but towards the pharmacist. They do not explain the destruction, nor the second border at 9.0 °C. They were found by running the agent again for each value.
+Below 3.0 °C and above 9.5 °C the pattern breaks up again. The instructions explain a change above 8.0 °C, but towards the pharmacist. They do not explain the destruction, nor the second border at 9.0 °C. The borders were found by running the agent again for each value.
 
 ## What is in the box
 
