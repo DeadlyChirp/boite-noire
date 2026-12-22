@@ -177,7 +177,7 @@ const en: typeof fr = {
     file: (name) => `On the tape: your file ${name}. It has not left this computer.`,
   },
   event: {
-    'run.start': 'Instructions', clock: 'Clock', 'llm.request': 'Question', 'llm.response': 'Answer',
+    'run.start': 'Brief', clock: 'Clock', 'llm.request': 'Question', 'llm.response': 'Answer',
     'tool.call': 'Tool called', 'tool.result': 'Tool answer', fork: 'Changed here', 'run.end': 'End',
   },
   toolName: {
