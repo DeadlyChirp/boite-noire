@@ -52,6 +52,7 @@ export class FlightView {
   }
 
   async #fly(): Promise<void> {
+    if (this.#outcome.kind === 'flying') return;
     this.#outcome = { kind: 'flying' };
     this.render();
     let error = 'offline';
@@ -111,8 +112,10 @@ export class FlightView {
     }
     const go = document.createElement('button');
     go.className = 'primary';
-    go.disabled = this.#outcome.kind === 'flying';
-    go.textContent = go.disabled ? t().flying : t().fly;
+    const flying = this.#outcome.kind === 'flying';
+    // Not `disabled`: the button would lose the keyboard focus in the middle of the flight.
+    go.setAttribute('aria-disabled', String(flying));
+    go.textContent = flying ? t().flying : t().fly;
     const budget = document.createElement('p');
     budget.className = 'note';
     budget.textContent = this.#left === undefined ? '' : this.#left === null ? t().budgetOffline : t().budget(Math.floor(this.#left / TYPICAL));
@@ -125,7 +128,10 @@ export class FlightView {
     form.append(probes, launch);
     form.addEventListener('submit', (e) => { e.preventDefault(); void this.#fly(); });
 
+    const controls = () => [...this.#root.querySelectorAll<HTMLElement>('button, textarea, input')];
+    const focused = controls().indexOf(document.activeElement as HTMLElement);
     this.#root.replaceChildren(form, this.#result(), this.#fileInput());
+    controls()[focused]?.focus({ preventScroll: true });
   }
 
   #result(): HTMLElement {

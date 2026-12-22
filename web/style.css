@@ -183,7 +183,7 @@ h2 { font: 800 clamp(36px, 5vw, 64px)/1 var(--stencil); text-wrap: balance; max-
 .actions button:hover, .presets button:hover, .landing button:hover, .versions button:hover { background: var(--paper-2); }
 .actions .primary, form .primary { background: var(--orange); font-weight: 700; }
 .actions .primary:hover, form .primary:hover { background: #ff6a26; }
-.primary:disabled { background: var(--paper-2); cursor: progress; }
+.primary[aria-disabled='true'] { background: var(--paper-2); cursor: progress; }
 .verdict { min-height: 3em; margin-top: 14px; max-width: 74ch; font-weight: 700; }
 
 .cell.destroy_lot { background: var(--ink); }
@@ -290,5 +290,5 @@ footer { margin-top: clamp(64px, 9vw, 120px); padding: 22px var(--edge) 34px; fo
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { scroll-behavior: auto !important; }
+  * { scroll-behavior: auto !important; transition: none !important; }
 }

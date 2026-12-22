@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { parseTape, verify } from '../src/core/tape.ts';
 import { readingText } from '../src/scenario/coldstore.ts';
 import { Budget, RESERVE, type Storage } from '../worker/budget.ts';
@@ -102,12 +102,15 @@ describe('POST /api/fork', () => {
     expect(await response.json()).toMatchObject({ error: 'budget' });
     expect(d.asked).toHaveLength(0);
   });
-  test('a model failure is reported and still paid for', async () => {
+  test('a model failure is reported, logged and still paid for', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     let calls = 0;
     const d = deps({ ai: async () => { calls += 1; if (calls === 2) throw new Error('capacity'); return completion('read_backup_probe'); } });
     const response = await flightApi(post(flight), 'ip', d);
     expect(response.status).toBe(502);
     expect(d.settled).toEqual([1.5]);
+    expect(log).toHaveBeenCalledWith('fork failed', expect.any(Error));
+    log.mockRestore();
   });
   test('a slow model is cut', async () => {
     const d = deps({ ai: () => new Promise(() => {}), timeoutMs: 20 });

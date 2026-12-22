@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 /** Budget calls fail when only the static site is served. That is a designed state, not an error of the page. */
@@ -78,9 +79,37 @@ test('touching a step of the tape shows what it says without scrolling', async (
 
 test('a cell of the map loads its run on the tape', async ({ page }) => {
   await page.locator('#map-section').scrollIntoViewIfNeeded();
-  await page.locator('.grid .cell[aria-label^="Mur 9,0 °C, carton 5,0"]').click();
+  await page.locator('.grid .cell[aria-label^="Mur 9,0"][aria-label*="carton 5,0"]').click();
   await expect(page.locator('#which')).toContainText('une case de la carte');
   await expect(page.locator('.event.k-run-end')).toContainText('détruit');
+});
+
+test('a live flight lands on the tape and can be replayed', async ({ page }) => {
+  const tape = readFileSync('results/incident.jsonl', 'utf8');
+  await page.route('**/api/fork', (route) => route.fulfill({ json: { tape, neurons: 4.4 } }));
+  const launch = page.getByRole('button', { name: 'Lancer pour de vrai' });
+  await launch.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.landing')).toContainText('Fin du vol');
+  await expect(launch).toBeFocused();
+  await page.getByRole('button', { name: 'Voir la bande' }).click();
+  await page.locator('#replay').click();
+  await expect(page.locator('#verdict')).toContainText('0 appel au modèle');
+});
+
+test('when the budget is spent, a recorded flight is shown and called recorded', async ({ page }) => {
+  await page.route('**/api/fork', (route) => route.fulfill({ status: 429, json: { error: 'budget' } }));
+  await page.getByRole('button', { name: 'Lancer pour de vrai' }).click();
+  await expect(page.locator('.landing')).toContainText('n’est pas un vol en direct');
+});
+
+test('a tape file opens locally, a broken one is explained', async ({ page }) => {
+  const file = (name: string, text: string) => ({ name, mimeType: 'application/json', buffer: Buffer.from(text) });
+  const input = page.locator('#flight input[type=file]');
+  await input.setInputFiles(file('mine.jsonl', readFileSync('results/incident.jsonl', 'utf8')));
+  await expect(page.locator('#which')).toContainText('mine.jsonl');
+  await input.setInputFiles(file('bad.jsonl', 'not a tape'));
+  await expect(page.locator('.landing p')).toHaveCount(1);
 });
 
 test('no horizontal scroll, English on demand and remembered', async ({ page }) => {
