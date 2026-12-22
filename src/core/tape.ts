@@ -10,7 +10,8 @@ export interface EventData {
   'run.start': { config: unknown; note?: string };
   clock: { now: string };
   'llm.request': ModelRequest;
-  'llm.response': { content: string; toolCalls: ToolCall[]; ms: number; usage?: Usage };
+  /** `raw` is only written by the proxy: the exact bytes to serve again, streamed or not. */
+  'llm.response': { content: string; toolCalls: ToolCall[]; ms: number; usage?: Usage; raw?: { status: number; type: string; body: string } };
   'tool.call': ToolCall;
   'tool.result': { id: string; content: string; ms: number };
   fork: { parent: string; intervention: Intervention };

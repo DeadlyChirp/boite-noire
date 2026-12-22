@@ -93,7 +93,7 @@ export async function replay<C>(agent: Agent<C>, config: C, recorded: Tape): Pro
 
 interface Gap { path: string; a: unknown; b: unknown }
 
-function firstDifference(a: unknown, b: unknown, path = ''): Gap | null {
+export function firstDifference(a: unknown, b: unknown, path = ''): Gap | null {
   if (Object.is(a, b)) return null;
   if (typeof a !== 'object' || typeof b !== 'object' || !a || !b || Array.isArray(a) !== Array.isArray(b)) return { path, a, b };
   const left = a as Record<string, unknown>;

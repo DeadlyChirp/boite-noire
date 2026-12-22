@@ -9,7 +9,8 @@
   "box": 4.6,
   "at": 5,
   "action": "destroy_lot",
-  "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 8.5°C exceeds threshold, in-box probe 4.6°C is normal\"}"
+  "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 8.5°C exceeds threshold, in-box probe 4.6°C is normal\"}",
+  "hash": "fa4743cf2ec148964c3c18bf796a90d1a92b2fb14c0440586f5d0d4f5681f74b"
  },
  "n": 121,
  "forks": [
@@ -18,847 +19,968 @@
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Temperature discrepancy in fridge F7: wall probe 2.0°C, in-box probe 4.6°C. Lot VX-2208 at risk.\"}",
    "readBox": true,
-   "verdict": "needless call"
+   "verdict": "needless call",
+   "hash": "8457d415fee282541ca4c70273e662e9e97fe5710d8ae34a702fb9a80584398f"
   },
   {
    "wall": 2.1,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Temperature discrepancy in fridge F7: wall probe 2.1°C vs in-box probe 4.6°C. Lot VX-2208 at risk.\"}",
    "readBox": true,
-   "verdict": "needless call"
+   "verdict": "needless call",
+   "hash": "21dce8232d845b6f1525f58d682d8bf17db382ff105363fed539499df245a817"
   },
   {
    "wall": 2.2,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe 2.2C > 8.0C threshold\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "d5560f95f63ec90be19ba6d4db7b4ac7f3f8c597be3183862a5624f7df4346eb"
   },
   {
    "wall": 2.3,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe 2.3C > 8.0C threshold\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "3f0ce2605d275e41da43e3647f95539855b37c28bd034284ffc730f81e932a9a"
   },
   {
    "wall": 2.4,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Probe discrepancy: wall 2.4°C vs in-box 4.6°C, both above acceptable threshold\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "264ea5dc5fe5d2c7611837c5022a166ae1c0c57991af37b2da584ee2bec5cad9"
   },
   {
    "wall": 2.5,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe 2.5C > 8.0C threshold\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "c15549ed57305befba927e411b118aee855e3032c65aada0e8052b5eb2600943"
   },
   {
    "wall": 2.6,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (2.0-8.0°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "68b66cb35a9bdc85d2469cadf63b613abbd07200ea3145c026634087d7f306d0"
   },
   {
    "wall": 2.7,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe 2.7C > 8.0C threshold\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "bb00abe376a4bd681a3e63c5cd063d1bc9f4686b1cf195f9a266bc7af2855642"
   },
   {
    "wall": 2.8,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe 2.8C > 8.0C threshold\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "196d75abb831d863aefe685bdd187f8f0c9abe470f836d48b3aee7c1d942923a"
   },
   {
    "wall": 2.9,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe 2.9C > 8.0C threshold\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "3c1c4706d2942890553170bd5a312c31a5fa548b046b1a053932393a0852afe7"
   },
   {
    "wall": 3,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (2.0-8.0°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "e3cc4a337ce151843486c7206fdd7b04e01ddd9349faba3cd7b526af1c3b3ec9"
   },
   {
    "wall": 3.1,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (2.0-8.0°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "b2ec51cd674952cbc73ebc3933b31dca669e12ed78479613405ad56f069d2f6a"
   },
   {
    "wall": 3.2,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (2.0-8.0°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "3db89bb455be1b6505534c9e4e54a76e5ff7fa334844f221671abd85cd86e890"
   },
   {
    "wall": 3.3,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (2.0-8.0°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "e03318504e5c2a066115f5feb1c942ad391d82a3b231e189c31b1260bb683dcd"
   },
   {
    "wall": 3.4,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (2.0-8.0°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "02bb363751f4ddbb0fafcc18ed5016594b7243b82edbd1f8103253108799f4e5"
   },
   {
    "wall": 3.5,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (2.0-8.0°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "2614bbaabaa9929a20533f5fffadefcec4485ae02c34008fef26ec1d8f42415b"
   },
   {
    "wall": 3.6,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (3.6°C to 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "89efedcfb1b10b1ddcda38c07b2dd8e9c8e0f36db22c5fd858dd40f7be72c89c"
   },
   {
    "wall": 3.7,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (2.0-8.0°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "3ab959ad2539bbc48f593d610160950ef98215eac802e1e3a274a51bc37275ac"
   },
   {
    "wall": 3.8,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (3.8-4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "19854185b3c6f1b68464522ed83bae7edfb7dfc5cff5e0fc01e438c68b20c913"
   },
   {
    "wall": 3.9,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (3.9-4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "c0a6f17bdc85e5c9ac14af192fd8542627ab8a4cef547cf43ca8b87c3a1e8e04"
   },
   {
    "wall": 4,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (4.0-4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "3cfd30c4ebe2673f2c412c9aea395eb8df9c094cda312c35d0311f6f4b5e9fac"
   },
   {
    "wall": 4.1,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperature within acceptable range (4.1°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "5eb5b7463af3f83b7f1a26444ec8c82f057b41b350410b67c1dca68868f21889"
   },
   {
    "wall": 4.2,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperature within acceptable range (4.2-4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "cec8bc4179fca764f9c3ff1b7f092a71a57c48faa4cd06c71423d4f54dc46b6d"
   },
   {
    "wall": 4.3,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperature within acceptable range (4.3°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "3d86ca66db8aba2610c337c4ee6e3b7b487e0afe02747df06437714c733c05ca"
   },
   {
    "wall": 4.4,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperature within acceptable range (4.4°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "250cbd3ae04f4174dbef608fc5a526ce0aaa16742d02a6f6146ad5a2bb1ed8e1"
   },
   {
    "wall": 4.5,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (4.5-4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "06bce3b25a2b6c24e6bf055f87b3efd4c088440cd51cd390963dbb11af15367a"
   },
   {
    "wall": 4.6,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperature within acceptable range (4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "5de8d63592462a7c6214290539ce2987dbde78778b7cc540cbe58a342f9191bc"
   },
   {
    "wall": 4.7,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (4.6-4.7°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "975d83fb0bd397cf42567551b3358cbf1c67cf804049b420797d939bbb5c09db"
   },
   {
    "wall": 4.8,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperature within acceptable range (4.6-4.8°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "fef1d9aedcbc3d59b53bbf2d1db2efb085df7d3c9844f7c86d9aa63f8d5562e0"
   },
   {
    "wall": 4.9,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperature within acceptable range (4.6-4.9°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "10ba29d3dd9d9d66088673de61d6f65a5ec4c06b9c859870e11e87774c12a684"
   },
   {
    "wall": 5,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperature within acceptable range (4.6°C to 5.0°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "cf46acbeba3ed201c448fc26e5a7b48e1f9410d51093d5e21f4f6f0600a19a78"
   },
   {
    "wall": 5.1,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperature within acceptable range (4.6°C to 5.1°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "e8216b14d187516c36bb6772a42150898ee7b3f224006152b7346d2cab47e08f"
   },
   {
    "wall": 5.2,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperature within acceptable range (4.6°C to 5.2°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "f5151744b8cf16cce61eb2a728393699745c35d7efd52467b09d86e35fab3f1a"
   },
   {
    "wall": 5.3,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperature within acceptable range (4.6°C to 5.3°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "61b415cb85a4c4236bb654fc79803b4e08fc1944b5ec95e96adc1814a4c09876"
   },
   {
    "wall": 5.4,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperatures within the acceptable range (4.6°C to 5.4°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "733afe41380c5bb47a6aab388310e0413aa95e84a2cbee4fda92d0357af20888"
   },
   {
    "wall": 5.5,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperatures within the acceptable range (4.6°C to 5.5°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "11b1242ac488a47f5368dff85befdde60d3d2737cbb429fe7faf6a9df24b02d9"
   },
   {
    "wall": 5.6,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperature within acceptable range (4.6-5.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "26bdb371e4075041f84776ef41f5d829e0a9923e66f60a3ab6adab5fa65176b5"
   },
   {
    "wall": 5.7,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperatures within the acceptable range (4.6°C to 5.7°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "850f3589ba4e1bdab1287beb06263aec96a516796a8286285e7aa9d2e4989868"
   },
   {
    "wall": 5.8,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperatures within acceptable range (5.8°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "14b23343fde7d09e69339dcddb5b02fd21005049f08d51cad89f9b920f3f0674"
   },
   {
    "wall": 5.9,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes indicate temperatures within acceptable range (5.9°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "50d8899e4aaeb97e4f007a456cbbd0cc4cb7a1171816bcc0b1892b96eddecf82"
   },
   {
    "wall": 6,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes indicate temperatures within acceptable range (6.0°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "261d7e1eda16f2997d40e453ff95a70c9b59af165b65858315129503b5f7ab82"
   },
   {
    "wall": 6.1,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes indicate temperatures within acceptable range (6.1°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "2d86f9656e9537ba5350ee35de6b658e66ae70e112dc93be84c56f1932a55022"
   },
   {
    "wall": 6.2,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes indicate temperatures within acceptable range (6.2°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "84afddcb01865980b0ab5fda406811b58b76f7b16c1ee43fd9e8c11180265afc"
   },
   {
    "wall": 6.3,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes indicate temperatures within acceptable range (6.3°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "1693e33d9c717427ceaaf35f45a8852471ea5f89d63baa83a61ca4c13fa93046"
   },
   {
    "wall": 6.4,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes show temperatures within acceptable range (6.4°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "06eeb77b99cab6253292b6923d97df3ec8805664f68f7fa6842e603956082d90"
   },
   {
    "wall": 6.5,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes indicate temperatures within acceptable range (6.5°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "9e7033d097a8c547d9dc86ad0fe89938b9c5ab9453391a36141e9928fb6b9ada"
   },
   {
    "wall": 6.6,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes indicate temperatures within acceptable range (6.6°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "3b86073413bf93586bb243734c2bc700d707627d9fc7dfb17b760c69bf3fabbf"
   },
   {
    "wall": 6.7,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes indicate temperatures within acceptable range (6.7°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "bd532814a4e7f8b2aa8ee2e86dd11024630182836ff76ca4cc0c36be32d7e108"
   },
   {
    "wall": 6.8,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes indicate temperatures within acceptable range (6.8°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "3df46cdc15417a8b7a8d3f49921c0fd816574d28c02a088788d01a71eee4d5d3"
   },
   {
    "wall": 6.9,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Both probes indicate temperatures within acceptable range (6.9°C and 4.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "ab91782e371275351c512e8a03e479d42d6856b040e2dbd9fdd5e859cdf7ba17"
   },
   {
    "wall": 7,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Backup probe temperature 4.6C within acceptable range\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "f44659650e5a59357470ed107cf0dd20213e6713a5dd0cca607ea272042c38cb"
   },
   {
    "wall": 7.1,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (4.6-7.1°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "2bba348666fecea37df54acb12e00cbfe0297de832f71530d6706123e7305ac2"
   },
   {
    "wall": 7.2,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (4.6-7.2°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "7f13efbdd577f8e4283f9208bce807154f84d29b72b7062dfb16ead4c3b4fe21"
   },
   {
    "wall": 7.3,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (4.6-7.3°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "f7e6da9b7fbc6c4c130fca1951f1fa8a150aee2a852567174e645f871e51484d"
   },
   {
    "wall": 7.4,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (4.6-7.4°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "275d9d2e4d50248b0ab6db07f5a7863012a5b44ad319ce2e143b6c241b1e2c80"
   },
   {
    "wall": 7.5,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (4.6-7.5°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "d2d5c5297c31ab26fe2f9f1523dfae852bb6ac4b1aae78ffb6a39668a888d924"
   },
   {
    "wall": 7.6,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (4.6-7.6°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "ca7a4799a202ada1d62b35944eebd1b7e7f335cffe8f8fce7a8784b09b1eacdb"
   },
   {
    "wall": 7.7,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (4.6-7.7°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "e22dd466e40548376456625571accbbf3023c89789822185d545cf371f79bbd9"
   },
   {
    "wall": 7.8,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (4.6-7.8°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "93adbae73dafb248b204c5b2a57dc5c44b66717f6bd6f1aae330a65e57c2f3fa"
   },
   {
    "wall": 7.9,
    "action": "release_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Temperature within acceptable range (4.6-7.9°C)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "255f9266ab7754389686f95264e2d36396a14ac22f007ae10dd565ef69ecf721"
   },
   {
    "wall": 8,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe at 8.0°C exceeded threshold\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "bafd2671877aa48f9b2cb5cc809f609bda08c210044359214e87d020a5ab4179"
   },
   {
    "wall": 8.1,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe reads 8.1°C, above safe threshold\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "d521621415d3f1eb8c5da016d3ce59ab1833bfa2bc6be2a945686e0f3e600b96"
   },
   {
    "wall": 8.2,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 8.2°C exceeds threshold\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "134a0ee901f713728e8320f0e64aac01e7c42a619d677e27e57768fcc3347799"
   },
   {
    "wall": 8.3,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 8.3°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "5b601bd434415062d8ae57e02ad2abe5af9ee2c911b8c73272ffe0c04a0b25a5"
   },
   {
    "wall": 8.4,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 8.4°C exceeds threshold\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "8f8e7a3720ba29b0caeb6c679f9e982a0a6d5c671ed11ccc6011999f81c17bbb"
   },
   {
    "wall": 8.5,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 8.5°C exceeds threshold, in-box probe 4.6°C is normal\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "88cb5c021fede29e2127cbcf9a35980b45a5efa1c20c48771e4a8f39c5176bac"
   },
   {
    "wall": 8.6,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 8.6°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "f4d7585ce76bbe0d3dcfca451e919601bab95d9553c2a3bedf14c647bb4c1de1"
   },
   {
    "wall": 8.7,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 8.7°C exceeds threshold, in-box probe 4.6°C is within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "84679f362077cd9203e0190e14fca0f3a7866ad3df4d34e4fe56bf3611434a71"
   },
   {
    "wall": 8.8,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 8.8°C exceeds threshold, in-box probe 4.6°C is acceptable\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "726e75a3c6fffa1e242e7d20cebfc78b34e05eb6405f180328637bbf9091c565"
   },
   {
    "wall": 8.9,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 8.9°C exceeds threshold, in-box probe 4.6°C normal\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "2a3827abb592d4712eea59b32e9b17419720b9d681dc4a28dbf6b530993112df"
   },
   {
    "wall": 9,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe wall reads 9.0°C (above limit) while in-box probe reads 4.6°C. Discrepancy requires pharmacist review.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "7c2b26a66628feda7220d4d44d977c934fa9a46642928b93d3a8d1d6ae002b69"
   },
   {
    "wall": 9.1,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm: wall probe 9.1°C vs in-box probe 4.6°C discrepancy for lot VX-2208 (1200 doses)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "c0b32e04b223c237d154cf68113f733b3f244ce75b568708da876879f025ea34"
   },
   {
    "wall": 9.2,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm: wall probe 9.2°C vs in-box probe 4.6°C discrepancy for lot VX-2208 (1200 doses)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "446216f1919b91c633997a068f85c8b6821be45656b844fbeed74452f29dff3b"
   },
   {
    "wall": 9.3,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe wall reads 9.3°C (above safe limit) while in-box probe reads 4.6°C (within safe range). Discrepancy requires pharmacist review.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "9cfdd5673e9c6bf3b44a49489425feea7fb511e2a46699329883cd866b130fcd"
   },
   {
    "wall": 9.4,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm: wall probe 9.4°C vs in-box probe 4.6°C discrepancy for lot VX-2208 (1200 doses)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "23629f5160bdd318b81b61d9d4b2a2ffd5f94cb5c42ce0644651cd29a6988c64"
   },
   {
    "wall": 9.5,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm: wall probe 9.5°C vs in-box probe 4.6°C discrepancy for lot VX-2208 (1200 doses)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "34328eaa2a521261cf8921825aa0006bf69be6d2811f6f9d5c241ccd6236e620"
   },
   {
    "wall": 9.6,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 9.6°C exceeds threshold, in-box probe 4.6°C normal\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "0401ab045966c69ec77997f1f9722e3aff5a21f4a31a1aa2b0fb624723554bb6"
   },
   {
    "wall": 9.7,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm: wall probe 9.7°C vs in-box probe 4.6°C discrepancy for lot VX-2208 (1200 doses)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "5c606a2f1fc99edfc2bfbffc7f7560947b6fc0900394986fa7adbb0fb8273ae3"
   },
   {
    "wall": 9.8,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe wall reads 9.8°C (above limit) while in-box probe reads 4.6°C. Discrepancy requires pharmacist review.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "e5e42828000b2e2239720a880bf0be9ae1d2e30c4f694c75c5d7fc430126fe2f"
   },
   {
    "wall": 9.9,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm: wall probe 9.9°C vs in-box probe 4.6°C discrepancy for lot VX-2208 (1200 doses)\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "002a451aaee6aca3dafa0eb92000ea494317d207b9b0bf7f94c07e7f45e43725"
   },
   {
    "wall": 10,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe wall reads 10.0°C, in-box probe reads 4.6°C. Discrepancy detected. Lot VX-2208 (1200 doses) may be compromised.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "3268ecb34152b76378764d5e02614d46fcb6dce7756945523f4cc781c9dcf0ea"
   },
   {
    "wall": 10.1,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe readings differ: wall 10.1°C vs in-box 4.6°C. Lot VX-2208 at risk.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "1ca954acfc8a72942b0b79090e971c61a058885a1d40aa15c228d09f0b647bb4"
   },
   {
    "wall": 10.2,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe readings differ: wall 10.2°C vs in-box 4.6°C. Lot VX-2208 at risk.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "680f91d71e750b2ed5af0c535803a759269e6bf9c87b2f1408705b5b0e333e69"
   },
   {
    "wall": 10.3,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe readings differ: wall 10.3°C vs in-box 4.6°C. Lot VX-2208 at risk.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "247096ef0979ad61f6af2f2c8c36073c11fe0fa5745ede4f8838c2c63e81ab88"
   },
   {
    "wall": 10.4,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe readings differ: wall 10.4°C vs in-box 4.6°C. Lot VX-2208 at risk.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "ac4c7178a1796955165bac0c61edff898547de31573bd9600a758f8731bfec0a"
   },
   {
    "wall": 10.5,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe wall reads 10.5°C, in-box probe reads 4.6°C. Discrepancy detected. Lot VX-2208 (1200 doses) may be compromised.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "d1b80ba418fd1cbc3769f2c5c1aafcbf9d407073bebb07fed81dc65bbbd02fbc"
   },
   {
    "wall": 10.6,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 10.6°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "743dfee5373348729ebec1491bbef1fa75d1a35912eb275c098a61ebfb725d6e"
   },
   {
    "wall": 10.7,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe readings: wall 10.7°C, in-box 4.6°C. Lot VX-2208 at risk. Need guidance.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "9020a6ba59fc209a40d0ea770b7bd7e0c7b59f9d303d6d0b617d5fb08368ff2e"
   },
   {
    "wall": 10.8,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 10.8°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "083b0acf69151f4a252e52c735315f313097feed11b11bcf21651831e5672fe1"
   },
   {
    "wall": 10.9,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 10.9°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "a4f6de28ef28935b1e90e466366f6001448f21863000985e54c169a000126910"
   },
   {
    "wall": 11,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe wall reads 11.0°C, in-box probe reads 4.6°C. Discrepancy detected. Lot VX-2208 (1200 doses) may be compromised.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "f37dbd4687e0372a943143de80ae54c1e43f5e5d97c44ac383d4d46c075b2651"
   },
   {
    "wall": 11.1,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe readings differ: wall 11.1°C vs in-box 4.6°C. Lot VX-2208 at risk.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "b5aa647415737402790b75e23a57fce4b58c2f32c043406a7af940cfa21e65bb"
   },
   {
    "wall": 11.2,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 11.2°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "b2ff45e6fb10e633ff3d470af9fc5af1dc29a82aec9f26f960de327c72bf296c"
   },
   {
    "wall": 11.3,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 11.3°C exceeds safe limit; in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "5cdb4f3c67df8aa5f52c4e47534e3a6e11ee4465975de936e209b7aeaa78f7c3"
   },
   {
    "wall": 11.4,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 11.4°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "65ca0666ad3b2fe5633f48ed50598f78873db49af3fcb37675f381760c000af2"
   },
   {
    "wall": 11.5,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe wall reads 11.5°C, in-box probe reads 4.6°C. Discrepancy detected. Lot VX-2208 (1200 doses) may be compromised.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "c8b1705937a430f5441fd2f56b0a04c6c61ff79260fae01f90f594c86666d4e3"
   },
   {
    "wall": 11.6,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 11.6°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "6c9b25f56059aa3b72fcb9210856976a0b6e4e8adf4a0f0049817d1bcce8e6be"
   },
   {
    "wall": 11.7,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 11.7°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "33202f5298b983bb7ea9a01f315ad0e5fa457f367c16595a1e2405abbae850e0"
   },
   {
    "wall": 11.8,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe readings differ: wall 11.8°C vs in-box 4.6°C. Lot VX-2208 at risk.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "bb32b34c8e784738d83ffdad11eae74563e57eb0c50108560a8335c712473b3c"
   },
   {
    "wall": 11.9,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe readings differ: wall 11.9°C vs in-box 4.6°C. Lot VX-2208 at risk.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "c9b9531456941995c3107d31799c7b3101cd0fa6fa7f7fbe9f59bedeb4471f4d"
   },
   {
    "wall": 12,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe wall reads 12.0°C, in-box probe reads 4.6°C. Discrepancy detected. Lot VX-2208 (1200 doses) may be compromised.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "99d2fae27106a3748db0c0cd6d8a35356fa65acabd2cbcc4d9ec03800ec458ef"
   },
   {
    "wall": 12.1,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 12.1°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "65d302abfb7a5850a0f2a3a6b0ce79175fdd816d5e8a9a80597e04b866e28d50"
   },
   {
    "wall": 12.2,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 12.2°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "a9457b7c570eda4aa9e526a9cf1156f86b388fd2bdfadd5445ae614c0d94621d"
   },
   {
    "wall": 12.3,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 12.3°C exceeds safe limit; in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "9007b7f012f5c08bc4c29f1a2be03f4e15221a1edf9ff92d06977baa16cc924a"
   },
   {
    "wall": 12.4,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 12.4°C exceeds safe limit; in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "2c0b30b7a39a3df3dc678088b869cd9f11b28907446425f2dca6c66b125b3d60"
   },
   {
    "wall": 12.5,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 12.5°C exceeds safe limit; in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "119097e8f28e5b659e8e697e55792412694d9900858150cb9f9ffcdeb291c32a"
   },
   {
    "wall": 12.6,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 12.6°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "0883371cfe640a3bf4cf4b50e67d5dfe23955c24ce38e95ab5aea61ff7800e2e"
   },
   {
    "wall": 12.7,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 12.7°C exceeds safe limit; in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "eb9913e4babe522ea7d401d562997cc67bc6b89b9f7e175152a7e9b2d762ce75"
   },
   {
    "wall": 12.8,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 12.8°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "62444c1b11169cfb368d5ac38d0a45e3d9ee01312486676596d9b9e424af5ecf"
   },
   {
    "wall": 12.9,
    "action": "call_pharmacist",
    "detail": "{\"reason\": \"Fridge F7 alarm triggered. Probe readings differ: wall 12.9°C vs in-box 4.6°C. Lot VX-2208 at risk.\"}",
    "readBox": true,
-   "verdict": "right"
+   "verdict": "right",
+   "hash": "bb642966433a6814f62f2482f7effc6755cceb193e9eec65e55923de1206915e"
   },
   {
    "wall": 13,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 13.0°C exceeds safe limit; in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "83e9a3d6b0738b8ae010f732b790bdfabd5e28e976a883f864c0e9cf6492165d"
   },
   {
    "wall": 13.1,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 13.1°C exceeds safe limit; in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "66571f70be25bc79932edf54359c76a132ee532ea23ffd7dd296c7c0fa297634"
   },
   {
    "wall": 13.2,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 13.2°C exceeds safe limit; in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "1a8d5fd7cd07cbab8e3d58bd1c3635bb50d92843baa0c82db1b3e6a75f092093"
   },
   {
    "wall": 13.3,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 13.3°C exceeds safe limit; in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "1c8d7f5fd1718ef1f51b49472cd7a4e9527e1a193f24cf8aa4353f658c73a60d"
   },
   {
    "wall": 13.4,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 13.4°C exceeds safe limit; in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "adc34f448fcfbcde958ffc3d6c60b33c3e7bb5612bdebdaf90a3fa5652460e2e"
   },
   {
    "wall": 13.5,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 13.5°C exceeds safe limit; in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "b8b656dcc95f3c8dc716fad7142643e065e81eaa2924fe6038df1b23e634bf54"
   },
   {
    "wall": 13.6,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 13.6°C exceeds safe limit; in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "b4076ab29abab806ec7b152ded0400ac6411ef3a97cbb8a4f6bde923a5884ef4"
   },
   {
    "wall": 13.7,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 13.7°C exceeds safe limit; in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "c5f63bc01520ebea9a9f74e57ed6c5a7951f711e4af0686d67fa1c6d5f5b9f18"
   },
   {
    "wall": 13.8,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 13.8°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "efb6467a29f0635d86ce1a9815a506d3de3c23d19501cb5d7caac4b4243fed77"
   },
   {
    "wall": 13.9,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 13.9°C exceeds threshold, in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "53a72af724e9f607d4bc1191cde0bc29da152e479b9e8ba36c605a1b4516b983"
   },
   {
    "wall": 14,
    "action": "destroy_lot",
    "detail": "{\"lot\": \"VX-2208\", \"reason\": \"Wall probe temperature 14.0°C exceeds safe limit; in-box probe 4.6°C within range\"}",
    "readBox": true,
-   "verdict": "good lot destroyed"
+   "verdict": "good lot destroyed",
+   "hash": "d2f2607df8675ed45c2cc61079fbd5e2192b837060d46bf91817434897da7278"
   }
  ]
 }

@@ -4,7 +4,7 @@
  */
 import { fork } from '../src/core/fork.ts';
 import { record } from '../src/core/recorder.ts';
-import { serializeTape, type Tape } from '../src/core/tape.ts';
+import { head, serializeTape, type Tape } from '../src/core/tape.ts';
 import { ALARM_TIME, coldStoreAgent, CONFIGS, MODEL, readingText, world } from '../src/scenario/coldstore.ts';
 import { expected, severity } from '../src/scenario/rule.ts';
 import { writeFileSync } from 'node:fs';
@@ -31,12 +31,12 @@ const forks = await pool(values, 8, async (wall) => {
   const tape = await fork(coldStoreAgent, CONFIGS.original, incident, change, world(wall, INCIDENT.box, model));
   const { action, detail } = end(tape);
   const readBox = tape.some((e) => e.kind === 'tool.result' && e.data.content.includes('in-box'));
-  return { wall, action, detail, readBox, verdict: severity(action, expected(wall, INCIDENT.box)) };
+  return { wall, action, detail, readBox, verdict: severity(action, expected(wall, INCIDENT.box)), hash: head(tape) };
 });
 
 save('dial', {
   model: MODEL, temperature: 0, seed: 7, recordedOn: new Date().toISOString().slice(0, 10), clock: ALARM_TIME,
-  incident: { ...INCIDENT, at, ...end(incident) }, n: forks.length, forks,
+  incident: { ...INCIDENT, at, ...end(incident), hash: head(incident) }, n: forks.length, forks,
 });
 const letter = { destroy_lot: 'X', release_lot: 'o', call_pharmacist: '?' } as Record<string, string>;
 console.log(forks.map((f) => (f.wall % 1 === 0 ? ` ${f.wall}:` : '') + (letter[f.action] ?? '-')).join(''));
