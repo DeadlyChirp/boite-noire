@@ -1,0 +1,31 @@
+{
+  "name": "boite-noire",
+  "version": "0.1.0",
+  "description": "A flight recorder for AI agents: record a run, replay it without the model, change one thing, find which evidence decided the ending.",
+  "license": "MIT",
+  "author": "Thanh Long TANG",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "boite-noire": "./src/proxy/cli.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --port 8811 --strictPort",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "worker": "wrangler dev --port 8812"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
