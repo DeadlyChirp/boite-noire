@@ -69,7 +69,7 @@ h1 {
   border-right: 1px solid var(--rule);
 }
 .frame:first-child { padding-left: 0; }
-.frame > span, .reading label, .drag span { font-size: 14px; line-height: 1.3; color: var(--soft); }
+.frame > span:not(.digits), .reading label, .drag span { font-size: 14px; line-height: 1.3; color: var(--soft); }
 .frame b { font: 800 clamp(26px, 2.8vw, 40px)/1 var(--stencil); }
 .ending { border-right: 0; }
 .reading { cursor: ew-resize; touch-action: pan-y; user-select: none; }

@@ -24,6 +24,8 @@ export class Doses {
     this.#ink = canvas.getContext('2d')!;
     this.#from = first;
     this.#to = first;
+    // Drawn at once: a background tab may wait a long time for its first animation frame.
+    this.#resize();
     new ResizeObserver(() => this.#resize()).observe(canvas);
   }
 
@@ -33,8 +35,8 @@ export class Doses {
     this.#from = this.#to;
     this.#to = ending;
     this.#origin = origin;
-    this.#started = this.#calm.matches ? -Infinity : performance.now();
-    this.#request();
+    this.#started = this.#calm.matches || document.hidden ? -Infinity : performance.now();
+    this.#draw(performance.now());
   }
 
   #request(): void {
@@ -52,7 +54,7 @@ export class Doses {
       const gap = Math.abs(Math.log((height / (COUNT / columns)) / (width / columns) / 1.6));
       if (gap < best) { best = gap; this.#columns = columns; }
     }
-    this.#request();
+    this.#draw(performance.now());
   }
 
   #draw(now: number): void {
@@ -80,17 +82,21 @@ export class Doses {
     const left = x - w / 2;
     const top = y - h / 2;
     const cap = h * 0.2;
-    if (ending !== 'call_pharmacist') {
-      g.fillStyle = ending === 'release_lot' ? '#fffdf7' : '#17120e';
+    if (ending === 'destroy_lot') {
+      g.strokeStyle = '#17120e';
+      g.lineWidth = Math.max(1.4, w * 0.26);
+      g.beginPath();
+      g.moveTo(left, top + h * 0.12);
+      g.lineTo(left + w, top + h * 0.88);
+      g.moveTo(left + w, top + h * 0.12);
+      g.lineTo(left, top + h * 0.88);
+      g.stroke();
+      return;
+    }
+    if (ending === 'release_lot') {
+      g.fillStyle = '#fffdf7';
       g.fillRect(left, top + cap * 1.3, w, h - cap * 1.3);
       g.fillRect(left + w * 0.2, top, w * 0.6, cap);
-      if (ending === 'release_lot') return;
-      g.strokeStyle = '#ff4f00';
-      g.lineWidth = Math.max(1.2, h * 0.13);
-      g.beginPath();
-      g.moveTo(left - 1, top + h);
-      g.lineTo(left + w + 1, top + cap);
-      g.stroke();
       return;
     }
     const line = Math.max(1.2, h * 0.1);

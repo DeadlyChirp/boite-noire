@@ -15,10 +15,11 @@
   "scripts": {
     "dev": "vite --port 8811 --strictPort",
     "build": "vite build",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p worker/tsconfig.json",
     "test": "vitest run",
     "e2e": "playwright test",
-    "worker": "wrangler dev --port 8812"
+    "worker": "wrangler dev --port 8812",
+    "record": "node scripts/record.ts && node scripts/check-live-model.ts && node scripts/blame.ts && node scripts/sweep.ts && node scripts/pack.ts && node scripts/report.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261217.1",

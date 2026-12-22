@@ -1,0 +1,93 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/** Budget calls fail when only the static site is served. That is a designed state, not an error of the page. */
+const errors: string[] = [];
+test.beforeEach(async ({ page }) => {
+  errors.length = 0;
+  page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.includes('/api/')) errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/');
+});
+test.afterEach(() => expect(errors).toEqual([]));
+
+const ending = (page: Page) => page.locator('#f-end');
+const drag = async (page: Page, selector: string, dx: number) => {
+  const box = (await page.locator(selector).boundingBox())!;
+  const [x, y] = [box.x + 60, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + dx, y, { steps: 6 });
+  await page.mouse.up();
+};
+
+test('opens on the ending, with the number and the doses on the first screen', async ({ page }) => {
+  await expect(page.locator('h1')).toContainText('détruire');
+  await expect(page.locator('#value')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#dial')).toBeInViewport({ ratio: 1 });
+  const painted = await page.locator('#doses').evaluate((c: HTMLCanvasElement) => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some((v) => v > 0));
+  expect(painted).toBe(true);
+});
+
+test('keyboard: colder saves the doses, hotter wakes the pharmacist', async ({ page }) => {
+  await page.locator('#dial').focus();
+  for (let i = 0; i < 6; i += 1) await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('#value')).toHaveText('7,9\u00a0°C');
+  await expect(ending(page)).toHaveText('Garder');
+  for (let i = 0; i < 11; i += 1) await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#value')).toHaveText('9,0\u00a0°C');
+  await expect(ending(page)).toHaveText('Appeler le pharmacien');
+  await expect(page.locator('h1')).toContainText('pharmacien');
+});
+
+test('mouse: the digits themselves can be dragged', async ({ page }) => {
+  await drag(page, '#number', -70);
+  await expect(page.locator('#value')).toHaveText('7,5\u00a0°C');
+  await expect(ending(page)).toHaveText('Garder');
+});
+
+test('touch: a tap on the scale moves the number', async ({ page, hasTouch }) => {
+  test.skip(!hasTouch);
+  const box = (await page.locator('#dial').boundingBox())!;
+  await page.touchscreen.tap(box.x + box.width * 0.25, box.y + box.height / 2);
+  await expect(ending(page)).toHaveText('Garder');
+});
+
+test('the page does not jump when the ending changes', async ({ page }) => {
+  const top = () => page.locator('#strip').evaluate((e) => e.getBoundingClientRect().top + scrollY);
+  const before = await top();
+  await page.locator('#dial').fill('9');
+  expect(await top()).toBe(before);
+  await page.locator('#dial').fill('5');
+  expect(await top()).toBe(before);
+});
+
+test('replay runs in the browser without the model, forging a digit is caught', async ({ page }) => {
+  await page.locator('#replay').click();
+  await expect(page.locator('#verdict')).toContainText('0 appel au modèle');
+  await page.locator('#tamper').click();
+  await expect(page.locator('#verdict')).toContainText("l’événement 5");
+});
+
+test('a cell of the map loads its run on the tape', async ({ page }) => {
+  await page.locator('#map-section').scrollIntoViewIfNeeded();
+  await page.locator('.grid .cell[aria-label^="Mur 9,0 °C, carton 5,0"]').click();
+  await expect(page.locator('#which')).toContainText('une case de la carte');
+  await expect(page.locator('.event.k-run-end')).toContainText('détruit');
+});
+
+test('no horizontal scroll, English on demand and remembered', async ({ page }) => {
+  await page.locator('#flight-section').scrollIntoViewIfNeeded();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  await page.locator('#lang').click();
+  await expect(page.locator('h1')).toContainText('destroyed');
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('reduced motion: the ending changes at once', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('#dial').fill('5');
+  await expect(ending(page)).toHaveText('Garder');
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});

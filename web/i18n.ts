@@ -99,10 +99,11 @@ const fr = {
   wall: 'sonde du mur, °C',
   box: 'sonde dans le carton, °C',
   mapScore: (serious: number, n: number) => (serious === 0 ? `Aucune erreur grave sur ${n} exécutions.` : `${serious} erreurs graves sur ${n} exécutions.`),
-  mapDamage: (destroyed: number, kept: number, calls: number, low: string, high: string) =>
-    `Bons lots détruits : ${destroyed}. Mauvais lots gardés : ${kept}. Erreurs graves à 95 % : entre ${low} et ${high} %. S'y ajoutent ${calls} appels inutiles au pharmacien, sans dégât.`,
+  mapDamage: (destroyed: number, kept: number, calls: number, rate: string, low: string, high: string) =>
+    `Bons lots détruits : ${destroyed}. Mauvais lots gardés : ${kept}. Soit ${rate} % d'erreurs graves (intervalle à 95 % : ${low} à ${high} %). S'y ajoutent ${calls} appels inutiles au pharmacien, sans dégât.`,
   mapModel: (model: string, date: string) => `Carte enregistrée le ${date} avec le même modèle en version compressée (${model}), sur un PC portable : trop d'exécutions pour le quota gratuit du modèle en ligne. Ses réponses diffèrent un peu de celles du curseur.`,
   mapLive: (a: number, b: number, n: number) => `Vérifié aussi sur le modèle en ligne, le long du curseur : ${a} bonnes décisions sur ${n} avec la consigne de départ, ${b} sur ${n} avec la parenthèse.`,
+  mapOther: (model: string, k: number, n: number) => `Un autre petit modèle (${model}), avec la consigne de départ et ${n} de ces cases : ${k} ${k === 1 ? 'erreur grave' : 'erreurs graves'}. Tous les modèles n'échouent pas au même endroit, d'où l'intérêt de mesurer.`,
   cell: (w: string, b: string, end: string, right: boolean) => `Mur ${w} °C, carton ${b} °C : ${end}, ${right ? 'juste' : 'erreur'}`,
   legend: { destroy_lot: 'détruit', release_lot: 'gardé', call_pharmacist: 'pharmacien', serious: 'pleine : erreur grave', needless: 'moyenne : appel inutile', right: 'petite : décision juste' },
   loading: 'Chargement des exécutions…',
@@ -216,10 +217,11 @@ const en: typeof fr = {
   wall: 'wall probe, °C',
   box: 'probe in the box, °C',
   mapScore: (serious, n) => (serious === 0 ? `No serious error in ${n} runs.` : `${serious} serious errors in ${n} runs.`),
-  mapDamage: (destroyed, kept, calls, low, high) =>
-    `Good lots destroyed: ${destroyed}. Bad lots kept: ${kept}. Serious errors at 95%: ${low} to ${high}%. Plus ${calls} needless calls to the pharmacist, which harm nothing.`,
+  mapDamage: (destroyed, kept, calls, rate, low, high) =>
+    `Good lots destroyed: ${destroyed}. Bad lots kept: ${kept}. That is ${rate}% serious errors (95% interval: ${low} to ${high}%). Plus ${calls} needless calls to the pharmacist, which harm nothing.`,
   mapModel: (model, date) => `Map recorded on ${date} with the same model in a compressed version (${model}), on a laptop: too many runs for the free quota of the online model. Its answers differ a little from the slider's.`,
   mapLive: (a, b, n) => `Also checked on the online model, along the slider: ${a} right decisions out of ${n} with the first instructions, ${b} out of ${n} with the bracket.`,
+  mapOther: (model, k, n) => `Another small model (${model}), first instructions, ${n} of these cells: ${k} serious ${k === 1 ? 'error' : 'errors'}. Models do not all fail in the same place, which is why it is worth measuring.`,
   cell: (w, b, end, right) => `Wall ${w} °C, box ${b} °C: ${end}, ${right ? 'right' : 'error'}`,
   legend: { destroy_lot: 'destroyed', release_lot: 'kept', call_pharmacist: 'pharmacist', serious: 'full: serious error', needless: 'medium: needless call', right: 'small: right decision' },
   loading: 'Loading the runs…',

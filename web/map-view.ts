@@ -111,7 +111,7 @@ export class MapView {
     total.className = 'total';
     total.textContent = t().mapScore(serious.k, serious.n);
     const damage = document.createElement('p');
-    damage.textContent = t().mapDamage(goodLotDestroyed.k, badLotKept.k, needlessCall.k, percent(serious.low), percent(serious.high));
+    damage.textContent = t().mapDamage(goodLotDestroyed.k, badLotKept.k, needlessCall.k, percent(serious.rate), percent(serious.low), percent(serious.high));
     const legend = document.createElement('p');
     legend.className = 'legend';
     for (const [cls, name] of Object.entries(t().legend)) {
@@ -123,7 +123,7 @@ export class MapView {
     }
     const small = document.createElement('p');
     small.className = 'note';
-    small.textContent = `${t().mapModel(model, day(recordedOn))} ${t().mapLive(live.versions.original.right.k, live.versions.fixed.right.k, live.versions.fixed.right.n)}`;
+    small.textContent = `${t().mapModel(model, day(recordedOn))} ${t().mapLive(live.versions.original.right.k, live.versions.fixed.right.k, live.versions.fixed.right.n)} ${t().mapOther(map.data.other.model, map.data.other.serious.k, map.data.other.serious.n)}`;
     this.#root.replaceChildren(tabs, said, total, plot, damage, legend, small);
   }
 

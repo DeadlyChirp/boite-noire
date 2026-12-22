@@ -46,9 +46,11 @@ export function tapeAt(wall: number): Promise<Tape> {
 export interface MapData {
   model: string;
   recordedOn: string;
+  /** Another small model on a coarser grid, first instructions. */
+  other: { model: string; serious: { k: number; n: number } };
   axis: number[];
   versions: Record<ShownVersion, {
-    serious: { k: number; n: number; low: number; high: number };
+    serious: { k: number; n: number; rate: number; low: number; high: number };
     goodLotDestroyed: { k: number };
     badLotKept: { k: number };
     needlessCall: { k: number };
@@ -58,8 +60,10 @@ export interface MapData {
 export interface LoadedMap { data: MapData; tape(version: ShownVersion, wall: number, box: number): Promise<Tape> }
 
 export async function loadMap(): Promise<LoadedMap> {
-  const [{ default: raw }, { default: answers }] = await Promise.all([import('../results/map.json'), import('./data/map-answers.json')]);
-  const data = raw as unknown as MapData;
+  const [{ default: raw }, { default: answers }, { default: compare }] = await Promise.all([
+    import('../results/map.json'), import('./data/map-answers.json'), import('../results/compare.json'),
+  ]);
+  const data = { ...raw, other: { model: compare.model, serious: compare.versions.original.serious } } as unknown as MapData;
   const cells = throughStore(null, new Store(answers as unknown as [string, ModelAnswer][]));
   return {
     data,
