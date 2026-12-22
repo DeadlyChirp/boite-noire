@@ -19,7 +19,7 @@ Below, in this order:
 ## Changes from the first design
 | First design | Built | Why |
 |---|---|---|
-| Second axis: minutes out of range | Second axis: the second probe | With minutes in the rule, the model only looked at the duration (variants A to F in `the work log`) |
+| Second axis: minutes out of range | Second axis: the second probe | With minutes in the rule, the model only looked at the duration (six variants tried) |
 | Omission: "it never opened the second probe" | It opened it and ignored it | This is what the online model does. The omission exists on the laptop build and is told in the README |
 | Blame bars drawn on the tape | A separate table of squares | On a phone the bars hid the tape |
 | OTLP import on the page | Export only | Cut for time |
@@ -38,7 +38,7 @@ Below, in this order:
 - `src/scenario/`: instructions, tools, world, agent loop, and the written rule as a pure function.
 - `worker/`: static assets, `GET /api/budget`, `POST /api/fork`. Budget in a SQLite Durable Object: 600 neurons a day, 12 flights per visitor, a reservation taken before the first call, a timeout, and a recorded flight labelled as such when the budget is spent.
 - `web/`: Vite, no UI framework, canvas for the doses, DOM for everything else.
-- `scripts/`: `record.ts`, `check-live-model.ts`, `blame.ts`, `sweep.ts` write `results/`; `pack.ts` extracts what the page needs; `report.ts` writes the numbers in `README.md` and `SUMMARY.md`; `shots.ts` takes review screenshots.
+- `scripts/`: `record.ts`, `check-live-model.ts`, `blame.ts`, `sweep.ts` write `results/`; `pack.ts` extracts what the page needs; `report.ts` writes the numbers in `README.md`; `shots.ts` takes review screenshots.
 
 Models: `@cf/ibm-granite/granite-4.0-h-micro` online, its 4-bit build `granite4:micro-h` for the map, `qwen3.5:4b-q4_K_M` for one comparison on a coarser grid.
 

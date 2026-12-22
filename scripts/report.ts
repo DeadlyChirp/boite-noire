@@ -1,4 +1,4 @@
-/** Writes every published number from results/ into README.md and SUMMARY.md. node scripts/report.ts */
+/** Writes every published number from results/ into README.md. node scripts/report.ts */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import type { Rate } from '../src/core/stats.ts';
 
@@ -59,15 +59,4 @@ const block = /(<!-- numbers -->)[\s\S]*(<!-- \/numbers -->)/;
 if (!block.test(readme)) throw new Error('README.md has no numbers block');
 writeFileSync('README.md', readme.replace(block, (_all, open: string, close: string) => `${open}\n${lines.join('\n')}\n${close}`));
 
-const cells = Object.values(map.versions).reduce((n, v) => n + v.runs.length, 0);
-const before = map.versions.original!.serious;
-const after = map.versions.both!.serious;
-writeFileSync('SUMMARY.md', `# Summary
-
-Numbers written by \`scripts/report.ts\` from \`results/\`.
-
-**FR**: Boîte noire, enregistreur de vol pour agents IA (projet personnel, réalisé avec l'aide de l'IA, décembre 2026) : enregistre une exécution, la rejoue sans appeler le modèle, change un résultat d'outil et relance la suite ; sur une carte de ${cells} exécutions, une consigne corrigée et un garde-fou font passer les erreurs graves de ${before.k} à ${after.k} sur ${before.n}. TypeScript, OpenTelemetry, Cloudflare Workers AI.
-
-**EN**: Boîte noire, a flight recorder for AI agents (personal project built with AI assistance, December 2026): records a run, replays it without calling the model, changes one tool result and re-runs the rest; over a map of ${cells} runs, one corrected instruction and one guard in code take serious errors from ${before.k} to ${after.k} out of ${before.n}. TypeScript, OpenTelemetry, Cloudflare Workers AI.
-`);
 console.log(lines.join('\n'));
