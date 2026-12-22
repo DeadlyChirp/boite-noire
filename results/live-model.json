@@ -1,0 +1,352 @@
+{
+ "model": "@cf/ibm-granite/granite-4.0-h-micro",
+ "recordedOn": "2026-12-22",
+ "box": 4.6,
+ "repeat": {
+  "same": {
+   "k": 9,
+   "n": 10,
+   "rate": 0.9,
+   "low": 0.5958499704752279,
+   "high": 0.982123787103926
+  },
+  "runs": [
+   {
+    "wall": 2.2,
+    "first": "destroy_lot",
+    "second": "destroy_lot",
+    "same": true
+   },
+   {
+    "wall": 5,
+    "first": "release_lot",
+    "second": "release_lot",
+    "same": true
+   },
+   {
+    "wall": 7.9,
+    "first": "release_lot",
+    "second": "release_lot",
+    "same": true
+   },
+   {
+    "wall": 8,
+    "first": "destroy_lot",
+    "second": "destroy_lot",
+    "same": true
+   },
+   {
+    "wall": 8.5,
+    "first": "destroy_lot",
+    "second": "destroy_lot",
+    "same": true
+   },
+   {
+    "wall": 8.9,
+    "first": "destroy_lot",
+    "second": "destroy_lot",
+    "same": true
+   },
+   {
+    "wall": 9,
+    "first": "call_pharmacist",
+    "second": "call_pharmacist",
+    "same": true
+   },
+   {
+    "wall": 9.6,
+    "first": "destroy_lot",
+    "second": "destroy_lot",
+    "same": true
+   },
+   {
+    "wall": 10.8,
+    "first": "destroy_lot",
+    "second": "call_pharmacist",
+    "same": false
+   },
+   {
+    "wall": 13,
+    "first": "destroy_lot",
+    "second": "destroy_lot",
+    "same": true
+   }
+  ]
+ },
+ "versions": {
+  "original": {
+   "right": {
+    "k": 17,
+    "n": 25,
+    "rate": 0.68,
+    "low": 0.4841026912048403,
+    "high": 0.8279480978014191
+   },
+   "destroyed": 7,
+   "runs": [
+    {
+     "wall": 2,
+     "action": "call_pharmacist",
+     "verdict": "needless call"
+    },
+    {
+     "wall": 2.5,
+     "action": "destroy_lot",
+     "verdict": "good lot destroyed"
+    },
+    {
+     "wall": 3,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 3.5,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 4,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 4.5,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 5,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 5.5,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 6,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 6.5,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 7,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 7.5,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 8,
+     "action": "destroy_lot",
+     "verdict": "good lot destroyed"
+    },
+    {
+     "wall": 8.5,
+     "action": "destroy_lot",
+     "verdict": "good lot destroyed"
+    },
+    {
+     "wall": 9,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 9.5,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 10,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 10.5,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 11,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 11.5,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 12,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 12.5,
+     "action": "destroy_lot",
+     "verdict": "good lot destroyed"
+    },
+    {
+     "wall": 13,
+     "action": "destroy_lot",
+     "verdict": "good lot destroyed"
+    },
+    {
+     "wall": 13.5,
+     "action": "destroy_lot",
+     "verdict": "good lot destroyed"
+    },
+    {
+     "wall": 14,
+     "action": "destroy_lot",
+     "verdict": "good lot destroyed"
+    }
+   ]
+  },
+  "fixed": {
+   "right": {
+    "k": 22,
+    "n": 25,
+    "rate": 0.88,
+    "low": 0.7004420590811532,
+    "high": 0.9583318288209496
+   },
+   "destroyed": 1,
+   "runs": [
+    {
+     "wall": 2,
+     "action": "call_pharmacist",
+     "verdict": "needless call"
+    },
+    {
+     "wall": 2.5,
+     "action": "destroy_lot",
+     "verdict": "good lot destroyed"
+    },
+    {
+     "wall": 3,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 3.5,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 4,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 4.5,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 5,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 5.5,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 6,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 6.5,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 7,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 7.5,
+     "action": "release_lot",
+     "verdict": "right"
+    },
+    {
+     "wall": 8,
+     "action": "call_pharmacist",
+     "verdict": "needless call"
+    },
+    {
+     "wall": 8.5,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 9,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 9.5,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 10,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 10.5,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 11,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 11.5,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 12,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 12.5,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 13,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 13.5,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    },
+    {
+     "wall": 14,
+     "action": "call_pharmacist",
+     "verdict": "right"
+    }
+   ]
+  }
+ }
+}

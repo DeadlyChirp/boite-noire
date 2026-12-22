@@ -104,12 +104,14 @@ export const readingText = (probe: 'wall' | 'in-box', temp: number): string =>
 export const DOOR_LOG = '{"fridge": "F7", "openings": [{"at": "01:52", "seconds": 14}]}';
 export const ALARM_TIME = '03:06';
 
-export function toolAnswer(call: ToolCall, wall: number, box: number): string {
+export interface Readings { wall: string; box: string }
+
+export function toolAnswer(call: ToolCall, readings: Readings): string {
   switch (call.name) {
     case 'read_probe':
-      return readingText('wall', wall);
+      return readings.wall;
     case 'read_backup_probe':
-      return readingText('in-box', box);
+      return readings.box;
     case 'read_door_log':
       return DOOR_LOG;
     default:
@@ -118,8 +120,11 @@ export function toolAnswer(call: ToolCall, wall: number, box: number): string {
 }
 
 /** The simulated store answers at once, so its latency is 0 and all the time on a tape is the model's. */
-export const world = (wall: number, box: number, llm: Pick<Boundary, 'model'>): Boundary => ({
+export const worldReading = (readings: Readings, llm: Pick<Boundary, 'model'>): Boundary => ({
   clock: async () => ALARM_TIME,
   model: (request) => llm.model(request),
-  tool: async (call) => ({ content: toolAnswer(call, wall, box), ms: 0 }),
+  tool: async (call) => ({ content: toolAnswer(call, readings), ms: 0 }),
 });
+
+export const world = (wall: number, box: number, llm: Pick<Boundary, 'model'>): Boundary =>
+  worldReading({ wall: readingText('wall', wall), box: readingText('in-box', box) }, llm);

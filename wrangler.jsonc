@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "boite-noire",
+  "account_id": "YOUR_CLOUDFLARE_ACCOUNT_ID",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "dist", "binding": "ASSETS" },
+  "ai": { "binding": "AI" },
+  "rules": [{ "type": "Text", "globs": ["**/*.jsonl"], "fallthrough": true }],
+  "durable_objects": { "bindings": [{ "name": "BUDGET", "class_name": "BudgetObject" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BudgetObject"] }],
+  "vars": { "DAILY_NEURONS": "600", "FLIGHTS_PER_VISITOR": "12" },
+  "observability": { "enabled": true }
+}
