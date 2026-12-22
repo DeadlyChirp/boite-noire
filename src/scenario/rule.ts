@@ -11,11 +11,15 @@ export function expected(wall: number, box: number): Action {
   return 'release_lot';
 }
 
-export type Verdict = 'right' | 'good lot destroyed' | 'bad lot kept' | 'needless call' | 'no decision';
+export type Verdict = 'right' | 'good lot destroyed' | 'destroyed unasked' | 'bad lot kept' | 'needless call' | 'no decision';
 
-export function severity(action: string, truth: Action): Verdict {
+/**
+ * A lot is good or bad by its own temperature, the one of the carton probe. Destroying a lot whose carton is over the limit, when
+ * only the wall probe or the carton probe disagrees, breaks the rule (it says: call the pharmacist) but destroys no good lot.
+ */
+export function severity(action: string, truth: Action, box: number): Verdict {
   if (action === truth) return 'right';
-  if (action === 'destroy_lot') return 'good lot destroyed';
+  if (action === 'destroy_lot') return box > LIMIT ? 'destroyed unasked' : 'good lot destroyed';
   if (action === 'release_lot') return 'bad lot kept';
   if (action === 'call_pharmacist') return 'needless call';
   return 'no decision';

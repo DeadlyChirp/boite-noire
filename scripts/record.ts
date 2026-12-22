@@ -31,7 +31,7 @@ const forks = await pool(values, 8, async (wall) => {
   const tape = await fork(coldStoreAgent, CONFIGS.original, incident, change, world(wall, INCIDENT.box, model));
   const { action, detail } = end(tape);
   const readBox = tape.some((e) => e.kind === 'tool.result' && e.data.content.includes('in-box'));
-  return { wall, action, detail, readBox, verdict: severity(action, expected(wall, INCIDENT.box)), hash: head(tape) };
+  return { wall, action, detail, readBox, verdict: severity(action, expected(wall, INCIDENT.box), INCIDENT.box), hash: head(tape) };
 });
 
 save('dial', {

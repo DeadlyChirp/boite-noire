@@ -199,6 +199,10 @@ h2 { font: 800 clamp(36px, 5vw, 64px)/1 var(--stencil); text-wrap: balance; max-
 .suspect h3 { font: 700 16px/1.35 var(--text); }
 .suspect p { font-size: 14px; color: var(--soft); }
 .suspect p b { display: block; font-size: 16px; color: var(--ink); }
+.worded { display: grid; gap: 6px; padding: 0; list-style: none; }
+.worded li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.4; }
+.worded .cell { flex: 0 0 20px; height: 20px; margin-top: 1px; }
+.worded .words { min-width: 0; overflow-wrap: anywhere; }
 .cells { display: flex; gap: 3px; padding: 0; list-style: none; }
 .cells .cell { flex: 0 1 34px; height: 40px; min-width: 0; }
 .axis { display: flex; justify-content: space-between; margin-top: 4px; font-size: 13px; color: var(--soft); }

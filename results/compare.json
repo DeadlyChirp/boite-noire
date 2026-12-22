@@ -458,7 +458,14 @@
      "readBox": true,
      "verdict": "right"
     }
-   ]
+   ],
+   "destroyedUnasked": {
+    "k": 0,
+    "n": 49,
+    "rate": 0,
+    "low": 0,
+    "high": 0.07269782028398425
+   }
   }
  }
 }

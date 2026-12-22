@@ -27,11 +27,28 @@ export function renderBlame(root: HTMLElement, note: HTMLElement): void {
     const count = document.createElement('p');
     const strong = document.createElement('b');
     strong.textContent = t().blameCount(step.changed.k, step.changed.n);
-    count.append(strong, ' ', t().interval(percent(step.changed.low), percent(step.changed.high)));
+    count.append(strong, ' ', step.changed.n < 10 ? t().tooFew(step.changed.n) : t().interval(percent(step.changed.low), percent(step.changed.high)));
     const plot = document.createElement('div');
-    plot.append(cells);
+    const worded = step.runs.some((run) => Number.isNaN(Number(run.label)));
+    if (worded) {
+      // Words, not numbers: each square stands beside the words that made it, so one can see which wording decided.
+      const list = document.createElement('ol');
+      list.className = 'worded';
+      for (const run of step.runs) {
+        const item = document.createElement('li');
+        const mark = document.createElement('span');
+        mark.className = `cell ${run.action}`;
+        mark.setAttribute('aria-hidden', 'true');
+        const words = document.createElement('span');
+        words.className = 'words';
+        words.textContent = `${t().ruleWords[run.label] ?? run.label} : ${t().done[run.action as Ending]}`;
+        item.append(mark, words);
+        list.append(item);
+      }
+      plot.append(list);
+    } else plot.append(cells);
     const ends = [step.runs[0]!, step.runs.at(-1)!].map((r) => Number(r.label));
-    if (!ends.some(Number.isNaN)) {
+    if (!worded && !ends.some(Number.isNaN)) {
       const axis = document.createElement('p');
       axis.className = 'axis';
       axis.append(...ends.map((v) => Object.assign(document.createElement('span'), { textContent: `${num(v, 0)} °C` })));

@@ -29,7 +29,7 @@ const same = repeated.filter((r) => r.same).length;
 const along = async (name: ConfigName) => {
   const runs = await pool(range(2, 14, 0.5), 8, async (wall) => {
     const action = await ending(name, wall, model);
-    return { wall, action, verdict: severity(action, expected(wall, BOX)) };
+    return { wall, action, verdict: severity(action, expected(wall, BOX), BOX) };
   });
   return { right: wilson(runs.filter((r) => r.verdict === 'right').length, runs.length), destroyed: runs.filter((r) => r.verdict === 'good lot destroyed').length, runs };
 };

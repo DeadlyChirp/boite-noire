@@ -106,12 +106,12 @@ export class MapView {
     xName.textContent = t().wall;
     plot.append(yName, grid, xName);
 
-    const { serious, goodLotDestroyed, badLotKept, needlessCall } = version;
+    const { serious, goodLotDestroyed, destroyedUnasked, badLotKept, needlessCall } = version;
     const total = document.createElement('p');
     total.className = 'total';
     total.textContent = t().mapScore(serious.k, serious.n);
     const damage = document.createElement('p');
-    damage.textContent = t().mapDamage(goodLotDestroyed.k, badLotKept.k, needlessCall.k, percent(serious.rate), percent(serious.low), percent(serious.high));
+    damage.textContent = t().mapDamage(goodLotDestroyed.k, badLotKept.k, needlessCall.k, destroyedUnasked.k, percent(serious.rate), percent(serious.low), percent(serious.high));
     const legend = document.createElement('p');
     legend.className = 'legend';
     for (const [cls, name] of Object.entries(t().legend)) {

@@ -52,6 +52,7 @@ export interface MapData {
   versions: Record<ShownVersion, {
     serious: { k: number; n: number; rate: number; low: number; high: number };
     goodLotDestroyed: { k: number };
+    destroyedUnasked: { k: number };
     badLotKept: { k: number };
     needlessCall: { k: number };
     runs: { wall: number; box: number; action: Ending; verdict: Verdict }[];

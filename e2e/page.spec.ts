@@ -140,3 +140,26 @@ test('reduced motion: the ending changes at once', async ({ page }) => {
   await expect(ending(page)).toHaveText('Garder');
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
+
+test('the damage sentence counts a lot by its own carton temperature, and the wording rows show their words', async ({ page }) => {
+  // Counted again from the recorded runs, the way a reader would: a good lot is a carton at 8 °C or less.
+  const map = JSON.parse(readFileSync('results/map.json', 'utf8'));
+  const runs = map.versions.original.runs as { box: number; action: string; truth: string }[];
+  const destroyedGood = runs.filter((r) => r.action === 'destroy_lot' && r.box <= 8).length;
+  const keptBad = runs.filter((r) => r.action === 'release_lot' && r.box > 8).length;
+  const serious = destroyedGood + keptBad;
+  await page.locator('#map-section, #map').first().scrollIntoViewIfNeeded().catch(() => undefined);
+  const sentence = page.getByText(/Bons lots détruits/).first();
+  await expect(sentence).toContainText(`Bons lots détruits (carton à 8 °C ou moins) : ${destroyedGood}.`);
+  await expect(sentence).toContainText(`Mauvais lots gardés : ${keptBad}.`);
+  expect(destroyedGood).toBeLessThan(runs.filter((r) => r.action === 'destroy_lot' && r.truth !== 'destroy_lot').length);
+  await expect(page.locator('.total').first()).toContainText(`${serious} erreurs graves sur ${runs.length}`);
+  // Words rows: the words are visible beside each square, and two cases get no interval.
+  const wording = page.locator('#blame .suspect').filter({ hasText: 'consigne' });
+  await expect(wording.locator('.worded li')).toHaveCount(2);
+  await expect(wording.locator('.worded')).toContainText('consigne reformulée');
+  await expect(wording).not.toContainText('intervalle à 95');
+  const alarm = page.locator('#blame .suspect').filter({ hasText: 'alarme' });
+  await expect(alarm.locator('.worded li')).toHaveCount(6);
+  await expect(alarm.locator('.worded li').first()).toContainText('ALARM');
+});

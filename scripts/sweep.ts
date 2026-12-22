@@ -35,7 +35,7 @@ for (const name of names) {
     if (last?.kind !== 'run.end') throw new Error('unfinished run');
     const truth = expected(wall, box);
     const readBox = tape.some((e) => e.kind === 'tool.result' && e.data.content.includes('in-box'));
-    return { wall, box, action: last.data.action, truth, readBox, verdict: severity(last.data.action, truth) };
+    return { wall, box, action: last.data.action, truth, readBox, verdict: severity(last.data.action, truth, box) };
   });
   const count = (v: Verdict) => runs.filter((r) => r.verdict === v).length;
   versions[name] = {
@@ -43,6 +43,7 @@ for (const name of names) {
     serious: wilson(count('good lot destroyed') + count('bad lot kept') + count('no decision'), runs.length),
     wrong: wilson(runs.length - count('right'), runs.length),
     goodLotDestroyed: wilson(count('good lot destroyed'), runs.length),
+    destroyedUnasked: wilson(count('destroyed unasked'), runs.length),
     badLotKept: wilson(count('bad lot kept'), runs.length),
     needlessCall: wilson(count('needless call'), runs.length),
     noDecision: wilson(count('no decision'), runs.length),

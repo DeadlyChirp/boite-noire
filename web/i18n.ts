@@ -89,6 +89,8 @@ const fr = {
   blameCount: (k: number, n: number) => (k === 1 ? `1 fin sur ${n} change` : `${k} fins sur ${n} changent`),
   blameNote: (k: number, n: number, model: string) => `Le chiffre du mur pèse le plus. Mais redire la même alarme avec d'autres mots, sans changer un fait, change aussi la fin ${k} fois sur ${n}. Et des deux consignes réécrites, aussi claires l'une que l'autre, une seule sauve les doses. Petits échantillons : une alerte, pas une mesure. Modèle : ${model}.`,
   interval: (low: string, high: string) => `intervalle à 95 % : ${low} à ${high} %`,
+  tooFew: (n: number) => `${n} cas seulement : pas d'intervalle, il ne dirait rien.`,
+  ruleWords: { fixed: 'consigne précisée', reworded: 'consigne reformulée' } as Record<string, string>,
 
   mapTitle: 'Corriger, puis le prouver partout.',
   mapLead: "Une correction qui marche sur un exemple ne prouve rien. Ici, chaque case est une exécution avec d'autres chiffres pour les deux sondes, sur une version compressée du même modèle. Plus la case est grosse, plus l'erreur est grave. Touchez-en une pour voir sa bande.",
@@ -101,8 +103,8 @@ const fr = {
   wall: 'sonde du mur, °C',
   box: 'sonde dans le carton, °C',
   mapScore: (serious: number, n: number) => (serious === 0 ? `Aucune erreur grave sur ${n} exécutions.` : `${serious} erreurs graves sur ${n} exécutions.`),
-  mapDamage: (destroyed: number, kept: number, calls: number, rate: string, low: string, high: string) =>
-    `Bons lots détruits : ${destroyed}. Mauvais lots gardés : ${kept}. Soit ${rate} % d'erreurs graves (intervalle à 95 % : ${low} à ${high} %). S'y ajoutent ${calls} appels inutiles au pharmacien, sans dégât.`,
+  mapDamage: (destroyed: number, kept: number, calls: number, unasked: number, rate: string, low: string, high: string) =>
+    `Bons lots détruits (carton à 8 °C ou moins) : ${destroyed}. Mauvais lots gardés : ${kept}. Soit ${rate} % d'erreurs graves (intervalle à 95 % : ${low} à ${high} %). S'y ajoutent ${calls} appels inutiles au pharmacien, sans dégât${unasked > 0 ? `, et ${unasked} cartons au-dessus de la limite détruits sans appeler le pharmacien : ce ne sont pas de bons lots, mais la règle demandait un appel` : ''}.`,
   mapModel: (model: string, date: string) => `Carte enregistrée le ${date} avec le même modèle en version compressée (${model}), sur un PC portable : trop d'exécutions pour le quota gratuit du modèle en ligne. Ses réponses diffèrent un peu de celles du curseur.`,
   mapLive: (a: number, b: number, n: number) => `Vérifié aussi sur le modèle en ligne, le long du curseur : ${a} bonnes décisions sur ${n} avec la consigne de départ, ${b} sur ${n} avec la consigne plus précise.`,
   mapOther: (model: string, k: number, n: number) => `Un autre petit modèle (${model}), avec la consigne de départ et ${n} de ces cases : ${k} ${k === 1 ? 'erreur grave' : 'erreurs graves'}. Tous les modèles n'échouent pas au même endroit, d'où l'intérêt de mesurer.`,
@@ -209,6 +211,8 @@ const en: typeof fr = {
   blameCount: (k, n) => (k === 1 ? `1 ending out of ${n} changes` : `${k} endings out of ${n} change`),
   blameNote: (k, n, model) => `The wall number weighs the most. But saying the same alarm in other words, without changing a fact, also changes the ending ${k} times out of ${n}. And of the two rewritten rules, each as clear as the other, only one saves the doses. Small samples: a warning, not a measurement. Model: ${model}.`,
   interval: (low, high) => `95% interval: ${low} to ${high}%`,
+  tooFew: (n) => `Only ${n} cases: no interval, it would say nothing.`,
+  ruleWords: { fixed: 'instructions made precise', reworded: 'instructions reworded' },
 
   mapTitle: 'Fix it, then prove it everywhere.',
   mapLead: 'A fix that works on one example proves nothing. Here each cell is a run with other numbers for the two probes, on a compressed version of the same model. The bigger the cell, the worse the error. Touch one to see its tape.',
@@ -221,8 +225,8 @@ const en: typeof fr = {
   wall: 'wall probe, °C',
   box: 'probe in the box, °C',
   mapScore: (serious, n) => (serious === 0 ? `No serious error in ${n} runs.` : `${serious} serious errors in ${n} runs.`),
-  mapDamage: (destroyed, kept, calls, rate, low, high) =>
-    `Good lots destroyed: ${destroyed}. Bad lots kept: ${kept}. That is ${rate}% serious errors (95% interval: ${low} to ${high}%). Plus ${calls} needless calls to the pharmacist, which harm nothing.`,
+  mapDamage: (destroyed, kept, calls, unasked, rate, low, high) =>
+    `Good lots destroyed (carton at 8 °C or less): ${destroyed}. Bad lots kept: ${kept}. That is ${rate}% serious errors (95% interval: ${low} to ${high}%). Plus ${calls} needless calls to the pharmacist, which harm nothing${unasked > 0 ? `, and ${unasked} cartons over the limit destroyed without calling the pharmacist: not good lots, but the rule asked for a call` : ''}.`,
   mapModel: (model, date) => `Map recorded on ${date} with the same model in a compressed version (${model}), on a laptop: too many runs for the free quota of the online model. Its answers differ a little from the slider's.`,
   mapLive: (a, b, n) => `Also checked on the online model, along the slider: ${a} right decisions out of ${n} with the first instructions, ${b} out of ${n} with the more precise one.`,
   mapOther: (model, k, n) => `Another small model (${model}), first instructions, ${n} of these cells: ${k} serious ${k === 1 ? 'error' : 'errors'}. Models do not all fail in the same place, which is why it is worth measuring.`,

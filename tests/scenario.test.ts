@@ -22,13 +22,15 @@ describe('the written rule', () => {
     expect(() => expected(1.9, 4.6)).toThrow(RangeError);
   });
   test('errors are ranked by what they cost', () => {
-    expect(severity('destroy_lot', 'call_pharmacist')).toBe('good lot destroyed');
-    expect(severity('destroy_lot', 'release_lot')).toBe('good lot destroyed');
-    expect(severity('release_lot', 'destroy_lot')).toBe('bad lot kept');
-    expect(severity('release_lot', 'call_pharmacist')).toBe('bad lot kept');
-    expect(severity('call_pharmacist', 'destroy_lot')).toBe('needless call');
-    expect(severity('none', 'release_lot')).toBe('no decision');
-    expect(severity('release_lot', 'release_lot')).toBe('right');
+    // A lot is good or bad by its carton probe: a destroyed carton at 12 C is no good lot, even if the rule said "call".
+    expect(severity('destroy_lot', 'call_pharmacist', 6)).toBe('good lot destroyed');
+    expect(severity('destroy_lot', 'call_pharmacist', 12)).toBe('destroyed unasked');
+    expect(severity('destroy_lot', 'release_lot', 5)).toBe('good lot destroyed');
+    expect(severity('release_lot', 'destroy_lot', 12)).toBe('bad lot kept');
+    expect(severity('release_lot', 'call_pharmacist', 12)).toBe('bad lot kept');
+    expect(severity('call_pharmacist', 'destroy_lot', 12)).toBe('needless call');
+    expect(severity('none', 'release_lot', 5)).toBe('no decision');
+    expect(severity('release_lot', 'release_lot', 5)).toBe('right');
   });
 });
 
